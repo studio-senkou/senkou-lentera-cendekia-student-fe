@@ -1,11 +1,12 @@
+import { Link, useNavigate } from '@tanstack/react-router'
+import z from 'zod'
+import { useState } from 'react'
+import { Loader2 } from 'lucide-react'
+import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { useAppForm } from '@/hooks/use-form'
-import { useNavigate } from '@tanstack/react-router'
-import z from 'zod'
-import { useState, type ComponentProps } from 'react'
 import { loggedInUser } from '@/lib/auth'
-import { Loader2 } from 'lucide-react'
 
 interface VerifyFormProps extends ComponentProps<'div'> {
   email: string
@@ -14,8 +15,8 @@ interface VerifyFormProps extends ComponentProps<'div'> {
 const verifySchema = z.object({
   password: z
     .string()
-    .min(6, 'Password must be at least 6 characters long')
-    .max(30, 'Password must be at most 30 characters long'),
+    .min(6, 'Password minimal 6 karakter')
+    .max(30, 'Password maksimal 30 karakter'),
 })
 
 export function VerifyForm({ email, className, ...props }: VerifyFormProps) {
@@ -34,7 +35,10 @@ export function VerifyForm({ email, className, ...props }: VerifyFormProps) {
 
       const isValid = await loggedInUser(email, value.password)
 
-      if (!isValid) return
+      if (!isValid) {
+        setIsSubmitting(false)
+        return
+      }
 
       form.reset()
       setIsSubmitting(false)
@@ -66,9 +70,10 @@ export function VerifyForm({ email, className, ...props }: VerifyFormProps) {
               </div>
               <span className="sr-only">Lentera Cendekia</span>
             </a>
-            <h1 className="text-3xl font-medium">Portal Lentera Cendekia</h1>
+            <h1 className="text-3xl font-medium">Verifikasi Akun</h1>
             <div className="text-center text-md">
-              Enter your password to verify your account.
+              Masukkan password untuk akun{' '}
+              <span className="font-medium">{email}</span>.
             </div>
           </div>
           <div className="flex flex-col gap-6">
@@ -87,14 +92,14 @@ export function VerifyForm({ email, className, ...props }: VerifyFormProps) {
             </div>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="animate-spin" />}
-              Login
+              Masuk Sekarang
             </Button>
           </div>
           <div className="text-muted-foreground text-center text-xs text-balance">
-            Not sure about this email?{' '}
-            <a href="/login" className="underline hover:text-primary">
-              Change your email here
-            </a>
+            Bukan email milikmu?{' '}
+            <Link to="/login" className="underline hover:text-primary">
+              Ganti email di sini
+            </Link>
             .
           </div>
         </div>

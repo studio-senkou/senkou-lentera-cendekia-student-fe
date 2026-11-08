@@ -1,7 +1,7 @@
-import { RegisterForm } from '@/components/form/register-form'
-import { verifyOneTimeToken } from '@/lib/auth'
 import { createFileRoute, redirect, useSearch } from '@tanstack/react-router'
 import z from 'zod'
+import { RegisterForm } from '@/components/form/register-form'
+import { verifyOneTimeToken } from '@/lib/auth'
 
 export const Route = createFileRoute('/_annon/register/')({
   validateSearch: z.object({

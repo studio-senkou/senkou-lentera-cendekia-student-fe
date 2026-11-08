@@ -1,113 +1,65 @@
-import { Skeleton } from '@/components/ui/skeleton'
-import { ImageWithSkeleton } from '@/components/image'
-import {
-  MeetingSessionForm,
-  MentorMeetingSessionForm,
-} from '@/components/form/meeting-session-form'
-import { getImageUrl } from '@/utils/asset'
+import { CheckCircle2, User, FileText } from 'lucide-react'
 import type { MeetingSession } from '@/types'
+import { Skeleton } from '@/components/ui/skeleton'
 
 interface SessionContentProps {
-  session?: MeetingSession
+  session?: MeetingSession | null
   isLoading: boolean
-  activeRole?: string | null
 }
 
-export function SessionContent({
-  session,
-  isLoading,
-  activeRole,
-}: SessionContentProps) {
-  const getTitle = () => {
-    if (isLoading) return <Skeleton className="h-8 w-1/3" />
-
-    if (session?.is_student_attended || session?.is_mentor_attended) {
-      return 'Bukti Kehadiran'
-    }
-
-    return 'Form Kehadiran'
+export function SessionContent({ session, isLoading }: SessionContentProps) {
+  if (isLoading) {
+    return (
+      <div className="mt-6 space-y-3">
+        <Skeleton className="h-5 w-1/4 rounded-md" />
+        <Skeleton className="h-24 w-full rounded-xl" />
+      </div>
+    )
   }
 
-  const renderContent = () => {
-    if (isLoading) {
-      return (
-        <div className="mt-5 space-y-8">
-          <div>
-            <Skeleton className="h-6 w-1/4 mb-2" />
-            <Skeleton className="h-64 w-96 rounded-lg" />
-          </div>
-          <div>
-            <Skeleton className="h-6 w-1/4 mb-2" />
-            <Skeleton className="h-64 w-96 rounded-lg" />
-          </div>
-        </div>
-      )
-    }
-
-    if (activeRole === 'user' && session?.is_student_attended) {
-      return (
-        <div>
-          <h2 className="mt-5 font-semibold">Bukti Sesi</h2>
-          <ImageWithSkeleton
-            src={getImageUrl(session?.session_proof!)}
-            alt="Bukti Kehadiran"
-            className="w-96 h-auto rounded-lg mt-4"
-          />
-
-          <h2 className="mt-5 font-semibold">Tanda Tangan</h2>
-          <ImageWithSkeleton
-            src={getImageUrl(session?.student_attendance_proof!)}
-            alt="Bukti Tanda Tangan"
-            className="w-96 h-auto rounded-lg mt-4"
-          />
-
-          {session?.session_feedback && (
-            <>
-              <h2 className="mt-5 font-semibold">Feedback dari Mentor</h2>
-              <p className="bg-neutral-lightest p-4 rounded-lg mt-2">
-                <q>{session.session_feedback}</q>
-              </p>
-            </>
-          )}
-        </div>
-      )
-    }
-
-    if (activeRole === 'mentor' && session?.is_mentor_attended) {
-      return (
-        <>
-          <h2 className="mt-5 font-semibold">Bukti Sesi</h2>
-          <ImageWithSkeleton
-            src={getImageUrl(session?.mentor_attendance_proof!)}
-            alt="Bukti Kehadiran"
-            className="w-96 h-auto rounded-lg mt-4"
-          />
-
-          {session?.session_feedback && (
-            <>
-              <h2 className="mt-5 font-semibold">Feedback Sesi</h2>
-              <p className="bg-neutral-lightest p-4 rounded-lg mt-2">
-                <q>{session.session_feedback}</q>
-              </p>
-            </>
-          )}
-        </>
-      )
-    }
-
-    if (activeRole === 'user') {
-      return <MeetingSessionForm sessionId={session?.id!} className="mt-5" />
-    } else {
-      return (
-        <MentorMeetingSessionForm sessionId={session?.id!} className="mt-5" />
-      )
-    }
-  }
+  if (!session) return null
 
   return (
-    <div className="mt-12">
-      <h1 className="text-2xl font-semibold">{getTitle()}</h1>
-      {renderContent()}
+    <div className="mt-6 space-y-4">
+      <h3 className="font-display text-lg font-bold text-quiz-ink">
+        Informasi Sesi
+      </h3>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-border bg-white p-4 shadow-2xs">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-quiz-ink-muted">
+            <User className="size-3.5 text-quiz-ink-muted" />
+            Mentor
+          </div>
+          <p className="mt-1.5 font-display text-base font-bold text-quiz-ink">
+            {session.mentor.name}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-border bg-white p-4 shadow-2xs">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-quiz-ink-muted">
+            <CheckCircle2 className="size-3.5 text-quiz-success-dark" />
+            Status Sesi
+          </div>
+          <div className="mt-1.5">
+            <span className="inline-block rounded-md bg-quiz-success-lightest border border-quiz-success-light px-2.5 py-0.5 font-display text-xs font-bold text-quiz-success-dark capitalize">
+              {session.status}
+            </span>
+          </div>
+        </div>
+
+        {session.note && (
+          <div className="sm:col-span-2 rounded-xl border border-border bg-white p-4 shadow-2xs">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-quiz-ink-muted">
+              <FileText className="size-3.5 text-magenta-dark" />
+              Catatan Khusus Mentor
+            </div>
+            <p className="mt-1.5 text-sm leading-relaxed text-quiz-ink-muted whitespace-pre-line font-medium">
+              {session.note}
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

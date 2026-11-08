@@ -1,7 +1,7 @@
-import { VerifyForm } from '@/components/form/verify-form'
 import { createFileRoute, redirect, useSearch } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import z from 'zod'
+import { VerifyForm } from '@/components/form/verify-form'
 
 export const Route = createFileRoute('/_uauth/verify/')({
   validateSearch: z.object({

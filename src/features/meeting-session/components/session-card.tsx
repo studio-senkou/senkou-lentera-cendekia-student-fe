@@ -1,80 +1,80 @@
 import { format } from 'date-fns'
 import { id } from 'date-fns/locale'
-import { Button } from '@/components/ui/button'
-import { Calendar, Clock, Timer } from 'lucide-react'
+import { Calendar, Clock, Timer, Video } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
-import { useSession } from '@/stores/use-session'
+import type { MeetingSession } from '@/types'
+import { Button } from '@/components/ui/button'
 
-export interface MeetingSessionCardProps {
-  id: number
-  session_topic: string
-  session_description?: string | null
-  session_date: string
-  session_time: string
-  session_duration: number
-  is_student_attended: boolean
-  is_mentor_attended: boolean
-}
+export type MeetingSessionCardProps = MeetingSession
 
 export const MeetingSessionCard = ({
   id: session_id,
-  session_topic,
-  session_description,
+  subject,
+  description,
   session_date,
   session_time,
-  session_duration,
-  is_student_attended,
-  is_mentor_attended,
+  duration,
 }: MeetingSessionCardProps) => {
   const navigate = useNavigate({
     from: '/',
   })
 
-  const activeRole = useSession((state) => state.activeRole)
-
   return (
-    <div className="border border-neutral-base p-4 rounded-lg !shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-      <h2 className="text-2xl font-medium">{session_topic}</h2>
-      {session_description && (
-        <p className="text-md text-neutral-darker mt-2">
-          {session_description}
-        </p>
-      )}
-      <div className="space-y-2 text-sm mt-4">
-        <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-muted-foreground" />
-          <span className="font-medium">Tanggal:</span>
-          {format(new Date(session_date), 'MMMM dd, yyyy', {
-            locale: id,
-          })}
+    <div className="rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs transition-all hover:border-primary/50">
+      <div className="flex flex-col gap-3.5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-oat-lightest px-2.5 py-0.5 text-xs font-semibold text-quiz-ink-muted mb-1.5">
+              <Video className="size-3 text-quiz-ink-muted" />
+              Sesi Mentoring
+            </div>
+            <h2 className="font-display text-lg sm:text-xl font-bold text-quiz-ink leading-snug">
+              {subject}
+            </h2>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-muted-foreground" />
-          <span className="font-medium">Waktu:</span>
-          <span>{session_time}</span>
+
+        {description && (
+          <p className="text-sm leading-relaxed text-quiz-ink-muted">
+            {description}
+          </p>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+          <div className="flex items-center gap-2 rounded-lg bg-oat-lightest border border-border px-3 py-1.5 text-xs font-medium text-quiz-ink-muted">
+            <Calendar className="size-3.5 text-magenta-dark shrink-0" />
+            <span className="truncate">
+              {format(new Date(session_date), 'dd MMMM yyyy', {
+                locale: id,
+              })}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 rounded-lg bg-oat-lightest border border-border px-3 py-1.5 text-xs font-medium text-quiz-ink-muted">
+            <Clock className="size-3.5 text-magenta-dark shrink-0" />
+            <span>{session_time} WIB</span>
+          </div>
+
+          <div className="flex items-center gap-2 rounded-lg bg-oat-lightest border border-border px-3 py-1.5 text-xs font-medium text-quiz-ink-muted">
+            <Timer className="size-3.5 text-magenta-dark shrink-0" />
+            <span>{duration} Menit</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <Timer className="w-4 h-4 text-muted-foreground" />
-          <span className="font-medium">Durasi:</span>
-          <span>{session_duration} Menit</span>
+
+        <div className="flex justify-end pt-2 border-t border-magenta-lightest">
+          <Button
+            onClick={() =>
+              navigate({
+                to: '/sessions/$id',
+                params: { id: session_id.toString() },
+              })
+            }
+            variant="outline"
+            className="rounded-lg px-4 text-xs font-semibold"
+          >
+            Lihat Detail Sesi
+          </Button>
         </div>
-      </div>
-      <div className="min-w-full flex justify-end mt-4">
-        <Button
-          shadow={false}
-          onClick={() =>
-            navigate({
-              to: '/sessions/$id',
-              params: { id: session_id.toString() },
-            })
-          }
-        >
-          {activeRole === 'user' && is_student_attended
-            ? 'Lihat Bukti Kehadiran'
-            : activeRole === 'mentor' && is_mentor_attended
-              ? 'Lihat Kehadiran Mentor'
-              : 'Isi Kehadiran'}
-        </Button>
       </div>
     </div>
   )

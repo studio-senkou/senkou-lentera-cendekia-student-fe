@@ -7,10 +7,29 @@
 body {
   @apply m-0;
   font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    'DM Sans Variable font',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Authenticated layout typography — Francois One (Google Fonts) */
+.auth-francois,
+.auth-francois .font-display,
+.auth-francois .font-sans {
+  font-family:
+    'Francois One',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
 }
 
 code {
@@ -19,106 +38,291 @@ code {
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.871 0.006 286.286);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.21 0.006 285.885);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.871 0.006 286.286);
+  /* Wayground exact design tokens extracted from wayground.com */
+  --background: #f3efda;
+  --foreground: #3b142a;
 
-  --color-neutral-lightest: #f2f2f2;
-  --color-neutral-lighter: #d9dada;
-  --color-neutral-light: #b4b5b5;
-  --color-neutral-base: #828484;
-  --color-neutral-dark: #505352;
-  --color-neutral-darker: #1e2221;
-  --color-neutral-darkest: #050a09;
-  --color-bright-sun-lightest: #fffaeb;
-  --color-bright-sun-lighter: #fff6d8;
-  --color-bright-sun-light: #ffe278;
-  --color-bright-sun-base: #ffd63f;
-  --color-bright-sun-dark: #ccab32;
-  --color-bright-sun-darker: #665519;
-  --color-bright-sun-darkest: #4c4012;
-  --color-yellow-orange-lightest: #fff7ec;
-  --color-yellow-orange-lighter: #ffefda;
-  --color-yellow-orange-light: #ffc97e;
-  --color-yellow-orange-base: #ffb347;
-  --color-yellow-orange-dark: #cc8f38;
-  --color-yellow-orange-darker: #66471c;
-  --color-yellow-orange-darkest: #4c3515;
-  --color-downy-lightest: #effaf6;
-  --color-downy-lighter: #e0f5ee;
-  --color-downy-light: #93dcc3;
-  --color-downy-base: #66cdaa;
-  --color-downy-dark: #51a488;
-  --color-downy-darker: #285244;
-  --color-downy-darkest: #1e3d33;
-}
+  --card: #ffffff;
+  --card-foreground: #3b142a;
 
-.dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.141 0.005 285.823);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.141 0.005 285.823);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.274 0.006 286.033);
-  --input: oklch(0.274 0.006 286.033);
-  --ring: oklch(0.442 0.017 285.786);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.274 0.006 286.033);
-  --sidebar-ring: oklch(0.442 0.017 285.786);
+  --popover: #ffffff;
+  --popover-foreground: #3b142a;
+
+  /* Wayground Primary: Magenta */
+  --primary: #ff319f;
+  --primary-foreground: #ffffff;
+  --primary-hover: #ff76bf;
+  --primary-pressed: #e3028d;
+  --primary-light: #f3efdacc;
+
+  /* Wayground Secondary */
+  --secondary: #ffc48a;
+  --secondary-foreground: #3b142a;
+
+  --muted: #f3efda;
+  --muted-foreground: #592643;
+
+  --accent: #f3efda;
+  --accent-foreground: #3b142a;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #e8dfb0;
+  --input: #e8dfb0;
+  --ring: #ff319f;
+
+  /* Wayground Brand Accents */
+  --quiz-ink: #3b142a;
+  --quiz-ink-muted: #592643;
+  --quiz-canvas: #f3efda;
+  --quiz-paper: #ffffff;
+  --quiz-lantern: #ff319f;
+  --quiz-lantern-soft: #f3efdacc;
+  --quiz-star: #eceb75;
+
+  /* Magenta base alias (used by bg-magenta, ring-magenta, etc.) */
+  --magenta: #ff319f;
+
+  /* Feedback tones: correct / incorrect / streak */
+  --quiz-success: #16a34a;
+  --quiz-success-dark: #15803d;
+  --quiz-success-light: #86efac;
+  --quiz-success-lightest: #dcfce7;
+
+  --quiz-clay: #ef4444;
+  --quiz-clay-dark: #b91c1c;
+  --quiz-clay-light: #fca5a5;
+  --quiz-clay-lightest: #fee2e2;
+
+  --quiz-flame: #ff7925;
+  --quiz-flame-dark: #c2410c;
+  --quiz-flame-light: #ffc48a;
+  --quiz-flame-lightest: #fff1e6;
+
+  /* Immersive quiz night theme */
+  --night-950: #07031a;
+  --night-900: #100828;
+  --night-850: #170d36;
+  --night-800: #1e1145;
+  --night-700: #2c1a5e;
+  --night-line: rgba(255, 255, 255, 0.12);
+  --night-line-strong: rgba(255, 255, 255, 0.22);
+  --night-text: #f6f2ff;
+  --night-muted: #b7aad6;
+  --gold: #f6c453;
+  --gold-dark: #9a7420;
+
+  /* Short aliases used across quiz + session screens */
+  --clay: #ef4444;
+  --clay-dark: #b91c1c;
+  --clay-light: #fca5a5;
+  --clay-lightest: #fee2e2;
+  --success-lightest: #dcfce7;
+
+  /* Answer option tones — Wayground secondary palette.
+     Each option pairs a solid shape color with a soft surface + readable ink. */
+  --option-1: #ff7925; /* orange  — triangle */
+  --option-1-soft: #fff1e6;
+  --option-1-ink: #c2410c;
+  --option-1-on: #ffffff;
+
+  --option-2: #3c40b7; /* indigo  — diamond */
+  --option-2-soft: #eef0fd;
+  --option-2-ink: #3c40b7;
+  --option-2-on: #ffffff;
+
+  --option-3: #eceb75; /* yellow  — circle */
+  --option-3-soft: #fdfde8;
+  --option-3-ink: #6b6600;
+  --option-3-on: #3b142a;
+
+  --option-4: #a3e5e0; /* aqua    — square */
+  --option-4-soft: #eafaf8;
+  --option-4-ink: #0f766e;
+  --option-4-on: #00354a;
+
+  /* Immersive answer tile gradients (dark, Quizizz-like) */
+  --tile-1-from: #ff4fa8;
+  --tile-1-via: #d61f86;
+  --tile-1-to: #7a0154;
+  --tile-2-from: #6d6df8;
+  --tile-2-via: #4347d6;
+  --tile-2-to: #23256f;
+  --tile-3-from: #ffb547;
+  --tile-3-via: #f08c00;
+  --tile-3-to: #7c2d12;
+  --tile-4-from: #2dd4bf;
+  --tile-4-via: #14b8a6;
+  --tile-4-to: #115e59;
+
+  /* Wayground border radii (from wayground.com CSS) */
+  --radius-xxsm: 0.0375rem; /* 6px */
+  --radius-xsm: 0.5rem; /* 8px */
+  --radius-sm: 0.625rem; /* 10px */
+  --radius-rg: 0.75rem; /* 12px */
+  --radius-md: 1rem; /* 16px */
+  --radius-lg: 1.25rem; /* 20px */
+  --radius-xl: 1.5rem; /* 24px */
+  --radius-xxl: 2rem; /* 32px */
+  --radius-round: 100vh;
+
+  --radius: 1rem;
+
+  /* Wayground transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 250ms ease-out;
+  --transition-slow: 400ms ease-out; /* Wayground uses 400ms for nav */
+
+  /* Wayground shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Wayground component heights */
+  --height-button: 3rem;
+  --height-button-sm: 2.125rem;
+  --height-button-lg: 3.5rem;
+  --height-input: 2.75rem;
+  --height-select: 2.75rem;
+
+  /* Wayground content widths */
+  --width-container: 80rem; /* 1280px */
+  --width-content: 77.5rem; /* 1240px */
+  --width-narrow: 75rem; /* 1200px */
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3b142a;
+  --sidebar-primary: #ff319f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3efda;
+  --sidebar-accent-foreground: #3b142a;
+  --sidebar-border: #e8dfb0;
+  --sidebar-ring: #ff319f;
+
+  /* Neutrals */
+  --color-neutral-lightest: #fbfbfa;
+  --color-neutral-lighter: #f4f4f5;
+  --color-neutral-light: #e8dfb0;
+  --color-neutral-base: #a1a1aa;
+  --color-neutral-dark: #592643;
+  --color-neutral-darker: #231019;
+  --color-neutral-darkest: #3b142a;
+
+  /* Wayground Brand Palette */
+  --color-magenta-lightest: #fff0f7;
+  --color-magenta-lighter: #ff76bf;
+  --color-magenta-light: #ff319f;
+  --color-magenta-base: #ff319f;
+  --color-magenta-dark: #e3028d;
+  --color-magenta-darker: #c9027a;
+  --color-magenta-darkest: #8b015c;
+
+  --color-oat-lightest: #fbf9f2;
+  --color-oat-lighter: #f3efda;
+  --color-oat-light: #e8dfb0;
+  --color-oat-base: #f3efda;
+  --color-oat-dark: #d9cead;
+  --color-oat-darker: #c9bd96;
+
+  --color-peach-lightest: #fff4e6;
+  --color-peach-lighter: #ffc48a;
+  --color-peach-light: #ffb26b;
+  --color-peach-base: #ffc48a;
+  --color-peach-dark: #e8a86e;
+  --color-peach-darker: #c98a58;
+
+  --color-indigo-lightest: #eef0fd;
+  --color-indigo-lighter: #3c40b7;
+  --color-indigo-light: #3c40b7;
+  --color-indigo-base: #3c40b7;
+  --color-indigo-dark: #2f328e;
+  --color-indigo-darker: #23256f;
 }
 
 @theme inline {
+  --font-sans:
+    'DM Sans Variable font', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-display:
+    'DM Sans Variable font', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+
+  --color-quiz-ink: var(--quiz-ink);
+  --color-quiz-ink-muted: var(--quiz-ink-muted);
+  --color-quiz-canvas: var(--quiz-canvas);
+  --color-quiz-paper: var(--quiz-paper);
+  --color-quiz-lantern: var(--quiz-lantern);
+  --color-quiz-lantern-soft: var(--quiz-lantern-soft);
+  --color-quiz-success: var(--quiz-success);
+  --color-quiz-success-dark: var(--quiz-success-dark);
+  --color-quiz-success-light: var(--quiz-success-light);
+  --color-quiz-success-lightest: var(--quiz-success-lightest);
+  --color-quiz-clay: var(--quiz-clay);
+  --color-quiz-clay-dark: var(--quiz-clay-dark);
+  --color-quiz-clay-light: var(--quiz-clay-light);
+  --color-quiz-clay-lightest: var(--quiz-clay-lightest);
+  --color-quiz-flame: var(--quiz-flame);
+  --color-quiz-flame-dark: var(--quiz-flame-dark);
+  --color-quiz-flame-light: var(--quiz-flame-light);
+  --color-quiz-flame-lightest: var(--quiz-flame-lightest);
+  --color-quiz-star: var(--quiz-star);
+
+  --color-night-950: var(--night-950);
+  --color-night-900: var(--night-900);
+  --color-night-850: var(--night-850);
+  --color-night-800: var(--night-800);
+  --color-night-700: var(--night-700);
+  --color-night-line: var(--night-line);
+  --color-night-line-strong: var(--night-line-strong);
+  --color-night-text: var(--night-text);
+  --color-night-muted: var(--night-muted);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+
+  --color-tile-1-from: var(--tile-1-from);
+  --color-tile-1-via: var(--tile-1-via);
+  --color-tile-1-to: var(--tile-1-to);
+  --color-tile-2-from: var(--tile-2-from);
+  --color-tile-2-via: var(--tile-2-via);
+  --color-tile-2-to: var(--tile-2-to);
+  --color-tile-3-from: var(--tile-3-from);
+  --color-tile-3-via: var(--tile-3-via);
+  --color-tile-3-to: var(--tile-3-to);
+  --color-tile-4-from: var(--tile-4-from);
+  --color-tile-4-via: var(--tile-4-via);
+  --color-tile-4-to: var(--tile-4-to);
+
+  --color-clay: var(--clay);
+  --color-clay-dark: var(--clay-dark);
+  --color-clay-light: var(--clay-light);
+  --color-clay-lightest: var(--clay-lightest);
+  --color-success-lightest: var(--success-lightest);
+
+  --color-magenta: var(--magenta);
+
+  --color-option-1: var(--option-1);
+  --color-option-1-soft: var(--option-1-soft);
+  --color-option-1-ink: var(--option-1-ink);
+  --color-option-1-on: var(--option-1-on);
+  --color-option-2: var(--option-2);
+  --color-option-2-soft: var(--option-2-soft);
+  --color-option-2-ink: var(--option-2-ink);
+  --color-option-2-on: var(--option-2-on);
+  --color-option-3: var(--option-3);
+  --color-option-3-soft: var(--option-3-soft);
+  --color-option-3-ink: var(--option-3-ink);
+  --color-option-3-on: var(--option-3-on);
+  --color-option-4: var(--option-4);
+  --color-option-4-soft: var(--option-4-soft);
+  --color-option-4-ink: var(--option-4-ink);
+  --color-option-4-on: var(--option-4-on);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -127,6 +331,9 @@ code {
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-light: var(--primary-light);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -138,23 +345,42 @@ code {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-xxsm: var(--radius-xxsm);
+  --radius-xsm: var(--radius-xsm);
+  --radius-sm: var(--radius-sm);
+  --radius-rg: var(--radius-rg);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-xxl: var(--radius-xxl);
+  --radius-round: var(--radius-round);
+  --radius: var(--radius);
+  --radius-sm-calc: calc(var(--radius) - 6px);
+  --radius-md-calc: calc(var(--radius) - 4px);
+  --radius-lg-calc: var(--radius);
+  --radius-xl-calc: calc(var(--radius) + 4px);
+  --radius-2xl-calc: calc(var(--radius) + 8px);
+
+  --transition-fast: var(--transition-fast);
+  --transition-normal: var(--transition-normal);
+  --transition-slow: var(--transition-slow);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+
+  --height-button: var(--height-button);
+  --height-button-sm: var(--height-button-sm);
+  --height-button-lg: var(--height-button-lg);
+  --height-input: var(--height-input);
+  --height-select: var(--height-select);
+
+  --width-container: var(--width-container);
+  --width-content: var(--width-content);
+  --width-narrow: var(--width-narrow);
 
   --color-neutral-lightest: var(--color-neutral-lightest);
   --color-neutral-lighter: var(--color-neutral-lighter);
@@ -163,34 +389,402 @@ code {
   --color-neutral-dark: var(--color-neutral-dark);
   --color-neutral-darker: var(--color-neutral-darker);
   --color-neutral-darkest: var(--color-neutral-darkest);
-  --color-bright-sun-lightest: var(--color-bright-sun-lightest);
-  --color-bright-sun-lighter: var(--color-bright-sun-lighter);
-  --color-bright-sun-light: var(--color-bright-sun-light);
-  --color-bright-sun-base: var(--color-bright-sun-base);
-  --color-bright-sun-dark: var(--color-bright-sun-dark);
-  --color-bright-sun-darker: var(--color-bright-sun-darker);
-  --color-bright-sun-darkest: var(--color-bright-sun-darkest);
-  --color-yellow-orange-lightest: var(--color-yellow-orange-lightest);
-  --color-yellow-orange-lighter: var(--color-yellow-orange-lighter);
-  --color-yellow-orange-light: var(--color-yellow-orange-light);
-  --color-yellow-orange-base: var(--color-yellow-orange-base);
-  --color-yellow-orange-dark: var(--color-yellow-orange-dark);
-  --color-yellow-orange-darker: var(--color-yellow-orange-darker);
-  --color-yellow-orange-darkest: var(--color-yellow-orange-darkest);
-  --color-downy-lightest: var(--color-downy-lightest);
-  --color-downy-lighter: var(--color-downy-lighter);
-  --color-downy-light: var(--color-downy-light);
-  --color-downy-base: var(--color-downy-base);
-  --color-downy-dark: var(--color-downy-dark);
-  --color-downy-darker: var(--color-downy-darker);
-  --color-downy-darkest: var(--color-downy-darkest);
+
+  --color-magenta-lightest: var(--color-magenta-lightest);
+  --color-magenta-lighter: var(--color-magenta-lighter);
+  --color-magenta-light: var(--color-magenta-light);
+  --color-magenta-base: var(--color-magenta-base);
+  --color-magenta-dark: var(--color-magenta-dark);
+  --color-magenta-darker: var(--color-magenta-darker);
+  --color-magenta-darkest: var(--color-magenta-darkest);
+
+  --color-oat-lightest: var(--color-oat-lightest);
+  --color-oat-lighter: var(--color-oat-lighter);
+  --color-oat-light: var(--color-oat-light);
+  --color-oat-base: var(--color-oat-base);
+  --color-oat-dark: var(--color-oat-dark);
+  --color-oat-darker: var(--color-oat-darker);
+
+  --color-peach-lightest: var(--color-peach-lightest);
+  --color-peach-lighter: var(--color-peach-lighter);
+  --color-peach-light: var(--color-peach-light);
+  --color-peach-base: var(--color-peach-base);
+  --color-peach-dark: var(--color-peach-dark);
+  --color-peach-darker: var(--color-peach-darker);
+
+  --color-indigo-lightest: var(--color-indigo-lightest);
+  --color-indigo-lighter: var(--color-indigo-lighter);
+  --color-indigo-light: var(--color-indigo-light);
+  --color-indigo-base: var(--color-indigo-base);
+  --color-indigo-dark: var(--color-indigo-dark);
+  --color-indigo-darker: var(--color-indigo-darker);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/40;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
+}
+
+@keyframes quiz-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes quiz-fade-in {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes quiz-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes quiz-score-pop {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes quiz-banner-in {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes quiz-countdown {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes quiz-tile-out {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes quiz-center-in {
+  0% {
+    transform: translateY(14px) scale(0.94);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes quiz-float-points {
+  0% {
+    transform: translateY(16px) scale(0.94);
+    opacity: 0;
+  }
+  16% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  68% {
+    transform: translateY(-6px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-42px) scale(1.02);
+    opacity: 0;
+  }
+}
+
+@keyframes quiz-dots {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes quiz-auto-progress {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes quiz-streak-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes quiz-night-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes quiz-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Home page sketch overlay
+------------------------------------------------------------------------- */
+@keyframes home-stroke-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes home-stroke-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(0.6deg);
+  }
+}
+
+.home-stroke-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: home-stroke-draw 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-stroke-drift-a,
+.home-stroke-drift-b {
+  transform-origin: center;
+}
+
+.home-stroke-drift-a {
+  animation: home-stroke-drift 24s ease-in-out infinite;
+}
+
+.home-stroke-drift-b {
+  animation: home-stroke-drift 32s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@theme {
+  --ease-quiz-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-quiz-panel: quiz-panel 0.6s var(--ease-quiz-out) both;
+
+  @keyframes quiz-panel {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Legacy auth pages
+   Unauthenticated routes (login, verify, forgot/reset password, register)
+   keep the pre-redesign look, while the authenticated app keeps the current
+   theme. Everything here is scoped under .auth-legacy.
+------------------------------------------------------------------------- */
+.auth-legacy {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ef4444;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #d4d4d8;
+
+  --color-neutral-lightest: #f2f2f2;
+  --color-neutral-lighter: #d9dada;
+  --color-neutral-light: #b4b5b5;
+  --color-neutral-base: #828484;
+  --color-neutral-dark: #505352;
+  --color-neutral-darker: #1e2221;
+  --color-neutral-darkest: #050a09;
+
+  --radius: 0.625rem;
+
+  min-height: 100svh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    sans-serif;
+}
+
+.auth-legacy [data-slot='button'] {
+  gap: 0.5rem;
+  border: 1px solid #505352;
+  border-radius: 0.375rem;
+  background-color: #ffd63f;
+  color: #1e2221;
+  font-weight: 500;
+  box-shadow: 4px 4px 0 0 #000;
+}
+
+.auth-legacy [data-slot='button']:hover {
+  background-color: rgb(255 214 63 / 0.9);
+  color: #1e2221;
+}
+
+.auth-legacy [data-slot='button'][data-variant='outline'] {
+  border: 1px solid #505352;
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: 4px 4px 0 0 #000;
+}
+
+.auth-legacy [data-slot='button'][data-variant='outline']:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.auth-legacy [data-slot='button']:focus-visible {
+  outline: none;
+  box-shadow:
+    4px 4px 0 0 #000,
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--ring);
+}
+
+.auth-legacy [data-slot='button']:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.auth-legacy [data-slot='input'] {
+  height: 2.25rem;
+  border: 0;
+  border-bottom: 2px solid var(--input);
+  border-radius: 0;
+  background-color: transparent;
+  padding: 0.5rem 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+.auth-legacy [data-slot='input']::placeholder {
+  color: var(--muted-foreground);
+}
+
+.auth-legacy [data-slot='input']:hover {
+  border-bottom-color: var(--input);
+}
+
+.auth-legacy [data-slot='input']:focus,
+.auth-legacy [data-slot='input']:focus-visible {
+  border-bottom-color: var(--ring);
+  box-shadow: none;
+  outline: none;
+}
+
+.auth-legacy [data-slot='input'][aria-invalid='true'] {
+  border-bottom-color: var(--destructive);
+}
+
+.auth-legacy .text-clay-dark {
+  color: #ef4444;
+}
+
+.auth-legacy .border-clay {
+  border-color: #ef4444;
 }

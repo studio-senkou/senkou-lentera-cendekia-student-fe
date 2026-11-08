@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { Outlet, createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_annon')({
   component: RouteComponent,
@@ -6,7 +6,7 @@ export const Route = createFileRoute('/_annon')({
 
 function RouteComponent() {
   return (
-    <div>
+    <div className="auth-legacy">
       <Outlet />
     </div>
   )

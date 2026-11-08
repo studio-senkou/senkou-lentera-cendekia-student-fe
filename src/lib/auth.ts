@@ -1,5 +1,8 @@
 import { toast } from 'sonner'
+import Cookies from 'js-cookie'
+import { isAxiosError } from 'axios'
 import { http } from './api'
+import type { SessionDTO } from '@/stores/use-session'
 import { useSession } from '@/stores/use-session'
 
 export const verifyAccountByEmail = async (email: string) => {
@@ -9,7 +12,7 @@ export const verifyAccountByEmail = async (email: string) => {
     return (
       response.status &&
       response.data?.status === 'success' &&
-      response.data?.data?.role !== 'admin'
+      response.data?.data?.role === 'user'
     )
   } catch (error) {
     return false
@@ -23,29 +26,61 @@ export const loggedInUser = async (email: string, password: string) => {
     const response = await http.post('/auth/login', { email, password })
 
     if (response.status === 200 && response.data?.status === 'success') {
-      await authenticate(response.data.data)
+      const session = response.data.data as SessionDTO
+
+      if (session.active_role !== 'user') {
+        toast.error('Only student accounts can log in to this portal.')
+        return false
+      }
+
+      await authenticate(session)
       toast.success('Successfully logged in!')
       return true
     }
     return false
   } catch (error) {
+    if (isAxiosError(error) && error.response?.status === 403) {
+      toast.error('Only student accounts can log in to this portal.')
+      return false
+    }
+
     toast.error('Failed to log in user, please check your credentials')
+    return false
   }
 }
 
-export const renewSession = async () => {
-  const { refreshToken } = useSession.getState()
+let renewPromise: Promise<SessionDTO> | null = null
 
-  try {
-    const response = await http.put('/auth/refresh', { token: refreshToken })
+export const renewSession = async (): Promise<SessionDTO> => {
+  if (renewPromise) {
+    return renewPromise
+  }
+
+  const pending = (async () => {
+    const { authenticate, refreshToken } = useSession.getState()
+    const token = Cookies.get('refreshToken') || refreshToken
+
+    if (!token) {
+      throw new Error('No refresh token available')
+    }
+
+    const response = await http.put('/auth/refresh', { token })
 
     if (response.status === 200 && response.data?.status === 'success') {
-      return response.data.data
+      const data = response.data.data as SessionDTO
+      await authenticate(data)
+      return data
     }
+
     throw new Error('Failed to renew session')
-  } catch (error) {
-    toast.error('Failed to renew session, please log in again')
-    throw error
+  })()
+
+  renewPromise = pending
+
+  try {
+    return await pending
+  } finally {
+    renewPromise = null
   }
 }
 

@@ -1,15 +1,16 @@
+import z from 'zod'
+import { toast } from 'sonner'
+import { Loader2 } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { useAppForm } from '@/hooks/use-form'
 import { verifyAccountByEmail } from '@/lib/auth'
-import z from 'zod'
-import { toast } from 'sonner'
-import { Loader2 } from 'lucide-react'
 import { requestResetPassword } from '@/lib/user'
-import { useState } from 'react'
 
 const forgotPasswordSchema = z.object({
-  email: z.string().email('Invalid email address'),
+  email: z.string().email('Format email tidak valid'),
 })
 
 export function ForgotPasswordForm({
@@ -30,11 +31,19 @@ export function ForgotPasswordForm({
 
       const isVerified = await verifyAccountByEmail(value.email)
 
-      if (!isVerified) toast.error('This email is not registered as User.')
+      if (!isVerified) {
+        toast.error('Email ini tidak terdaftar sebagai siswa.')
+        setIsSubmitting(false)
+        return
+      }
 
       const isResetLinkSent = await requestResetPassword(value.email)
 
-      if (!isResetLinkSent) toast.error('Failed to send reset password link.')
+      if (!isResetLinkSent) {
+        toast.error('Gagal mengirim tautan reset password.')
+      } else {
+        toast.success('Tautan reset password berhasil dikirim ke email.')
+      }
 
       form.reset()
       setIsSubmitting(false)
@@ -65,9 +74,10 @@ export function ForgotPasswordForm({
               </div>
               <span className="sr-only">Lentera Cendekia</span>
             </a>
-            <h1 className="text-3xl font-medium">Portal Lentera Cendekia</h1>
+            <h1 className="text-3xl font-medium">Lupa Password?</h1>
             <div className="text-center text-md">
-              Please enter your email to reset your password.
+              Masukkan email akunmu. Kami akan mengirimkan tautan untuk mengatur
+              ulang password.
             </div>
           </div>
           <div className="flex flex-col gap-6">
@@ -75,11 +85,11 @@ export function ForgotPasswordForm({
               <form.AppField name="email">
                 {({ TextField }) => (
                   <TextField
-                    label="Email"
+                    label="Email Siswa"
                     type="email"
                     autoFocus
                     autoComplete="email"
-                    placeholder="m@example.com"
+                    placeholder="nama@sekolah.sch.id"
                   />
                 )}
               </form.AppField>
@@ -87,14 +97,23 @@ export function ForgotPasswordForm({
 
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="mr-2 animate-spin" />}
-              Send Reset Link
+              Kirim Tautan Reset
             </Button>
+          </div>
+
+          <div className="text-center">
+            <Link
+              to="/login"
+              className="text-sm text-neutral-base hover:underline transition-all duration-300"
+            >
+              Kembali ke Halaman Login
+            </Link>
           </div>
         </div>
       </form>
       <div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
-        By proceeding, you acknowledge that you have read and agree to our{' '}
-        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        Dengan melanjutkan, kamu menyetujui <a href="#">Ketentuan Layanan</a>{' '}
+        dan <a href="#">Kebijakan Privasi</a>.
       </div>
     </div>
   )

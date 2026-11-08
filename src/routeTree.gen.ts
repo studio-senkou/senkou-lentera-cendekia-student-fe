@@ -13,9 +13,11 @@ import { Route as UauthRouteImport } from './routes/_uauth'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AnnonRouteImport } from './routes/_annon'
 import { Route as AuthIndexRouteImport } from './routes/_auth/index'
+import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as UauthVerifyIndexRouteImport } from './routes/_uauth/verify/index'
 import { Route as UauthLoginIndexRouteImport } from './routes/_uauth/login/index'
 import { Route as UauthForgotPasswordIndexRouteImport } from './routes/_uauth/forgot-password/index'
+import { Route as AuthProfileIndexRouteImport } from './routes/_auth/profile/index'
 import { Route as AnnonResetPasswordIndexRouteImport } from './routes/_annon/reset-password/index'
 import { Route as AnnonRegisterIndexRouteImport } from './routes/_annon/register/index'
 import { Route as AuthSessionsIdRouteImport } from './routes/_auth/sessions/$id'
@@ -38,6 +40,11 @@ const AuthIndexRoute = AuthIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UauthVerifyIndexRoute = UauthVerifyIndexRouteImport.update({
   id: '/verify/',
   path: '/verify/',
@@ -54,6 +61,11 @@ const UauthForgotPasswordIndexRoute =
     path: '/forgot-password/',
     getParentRoute: () => UauthRoute,
   } as any)
+const AuthProfileIndexRoute = AuthProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AnnonResetPasswordIndexRoute = AnnonResetPasswordIndexRouteImport.update({
   id: '/reset-password/',
   path: '/reset-password/',
@@ -76,20 +88,24 @@ const AuthQuizCodeCodeIndexRoute = AuthQuizCodeCodeIndexRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/auth/callback': typeof AuthCallbackRoute
   '/': typeof AuthIndexRoute
   '/sessions/$id': typeof AuthSessionsIdRoute
   '/register': typeof AnnonRegisterIndexRoute
   '/reset-password': typeof AnnonResetPasswordIndexRoute
+  '/profile': typeof AuthProfileIndexRoute
   '/forgot-password': typeof UauthForgotPasswordIndexRoute
   '/login': typeof UauthLoginIndexRoute
   '/verify': typeof UauthVerifyIndexRoute
   '/quiz/code/$code': typeof AuthQuizCodeCodeIndexRoute
 }
 export interface FileRoutesByTo {
+  '/auth/callback': typeof AuthCallbackRoute
   '/': typeof AuthIndexRoute
   '/sessions/$id': typeof AuthSessionsIdRoute
   '/register': typeof AnnonRegisterIndexRoute
   '/reset-password': typeof AnnonResetPasswordIndexRoute
+  '/profile': typeof AuthProfileIndexRoute
   '/forgot-password': typeof UauthForgotPasswordIndexRoute
   '/login': typeof UauthLoginIndexRoute
   '/verify': typeof UauthVerifyIndexRoute
@@ -100,10 +116,12 @@ export interface FileRoutesById {
   '/_annon': typeof AnnonRouteWithChildren
   '/_auth': typeof AuthRouteWithChildren
   '/_uauth': typeof UauthRouteWithChildren
+  '/auth/callback': typeof AuthCallbackRoute
   '/_auth/': typeof AuthIndexRoute
   '/_auth/sessions/$id': typeof AuthSessionsIdRoute
   '/_annon/register/': typeof AnnonRegisterIndexRoute
   '/_annon/reset-password/': typeof AnnonResetPasswordIndexRoute
+  '/_auth/profile/': typeof AuthProfileIndexRoute
   '/_uauth/forgot-password/': typeof UauthForgotPasswordIndexRoute
   '/_uauth/login/': typeof UauthLoginIndexRoute
   '/_uauth/verify/': typeof UauthVerifyIndexRoute
@@ -112,20 +130,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/auth/callback'
     | '/'
     | '/sessions/$id'
     | '/register'
     | '/reset-password'
+    | '/profile'
     | '/forgot-password'
     | '/login'
     | '/verify'
     | '/quiz/code/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/auth/callback'
     | '/'
     | '/sessions/$id'
     | '/register'
     | '/reset-password'
+    | '/profile'
     | '/forgot-password'
     | '/login'
     | '/verify'
@@ -135,10 +157,12 @@ export interface FileRouteTypes {
     | '/_annon'
     | '/_auth'
     | '/_uauth'
+    | '/auth/callback'
     | '/_auth/'
     | '/_auth/sessions/$id'
     | '/_annon/register/'
     | '/_annon/reset-password/'
+    | '/_auth/profile/'
     | '/_uauth/forgot-password/'
     | '/_uauth/login/'
     | '/_uauth/verify/'
@@ -149,6 +173,7 @@ export interface RootRouteChildren {
   AnnonRoute: typeof AnnonRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
   UauthRoute: typeof UauthRouteWithChildren
+  AuthCallbackRoute: typeof AuthCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -181,6 +206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthIndexRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_uauth/verify/': {
       id: '/_uauth/verify/'
       path: '/verify'
@@ -201,6 +233,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/forgot-password'
       preLoaderRoute: typeof UauthForgotPasswordIndexRouteImport
       parentRoute: typeof UauthRoute
+    }
+    '/_auth/profile/': {
+      id: '/_auth/profile/'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthProfileIndexRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/_annon/reset-password/': {
       id: '/_annon/reset-password/'
@@ -248,12 +287,14 @@ const AnnonRouteWithChildren = AnnonRoute._addFileChildren(AnnonRouteChildren)
 interface AuthRouteChildren {
   AuthIndexRoute: typeof AuthIndexRoute
   AuthSessionsIdRoute: typeof AuthSessionsIdRoute
+  AuthProfileIndexRoute: typeof AuthProfileIndexRoute
   AuthQuizCodeCodeIndexRoute: typeof AuthQuizCodeCodeIndexRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthIndexRoute: AuthIndexRoute,
   AuthSessionsIdRoute: AuthSessionsIdRoute,
+  AuthProfileIndexRoute: AuthProfileIndexRoute,
   AuthQuizCodeCodeIndexRoute: AuthQuizCodeCodeIndexRoute,
 }
 
@@ -277,6 +318,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnnonRoute: AnnonRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
   UauthRoute: UauthRouteWithChildren,
+  AuthCallbackRoute: AuthCallbackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

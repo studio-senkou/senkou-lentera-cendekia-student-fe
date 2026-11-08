@@ -63,6 +63,10 @@ export const useSession = create<SessionStore & SessionActions>()(
       refresh_token,
       refresh_token_expiry,
     }: SessionDTO) => {
+      if (active_role !== 'user') {
+        throw new Error('Only student accounts can access this portal')
+      }
+
       const { setAccessToken, setRefreshToken, setActiveRole } = get()
       setAccessToken(access_token, access_token_expiry)
       setRefreshToken(refresh_token, refresh_token_expiry)

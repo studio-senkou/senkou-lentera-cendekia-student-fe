@@ -1,11 +1,12 @@
+import { useNavigate } from '@tanstack/react-router'
+import z from 'zod'
+import { useState } from 'react'
+import { Loader2 } from 'lucide-react'
+import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { useAppForm } from '@/hooks/use-form'
-import { useNavigate } from '@tanstack/react-router'
-import z from 'zod'
-import { useState, type ComponentProps } from 'react'
 import { activateUserAccount } from '@/lib/user'
-import { Loader2 } from 'lucide-react'
 
 interface RegisterFormProps extends ComponentProps<'div'> {
   token: string
@@ -14,8 +15,8 @@ interface RegisterFormProps extends ComponentProps<'div'> {
 const registerSchema = z.object({
   password: z
     .string()
-    .min(6, 'Password must be at least 6 characters long')
-    .max(30, 'Password must be at most 30 characters long'),
+    .min(6, 'Password minimal 6 karakter')
+    .max(30, 'Password maksimal 30 karakter'),
 })
 
 export function RegisterForm({
@@ -76,9 +77,9 @@ export function RegisterForm({
               </div>
               <span className="sr-only">Lentera Cendekia</span>
             </a>
-            <h1 className="text-xl font-bold">Welcome to Lentera Cendekia</h1>
+            <h1 className="text-xl font-bold">Aktivasi Akun Siswa</h1>
             <div className="text-center text-sm">
-              Create a password to activate your account.
+              Buat password baru untuk mengaktifkan akun belajarmu
             </div>
           </div>
           <div className="flex flex-col gap-6">
@@ -86,8 +87,9 @@ export function RegisterForm({
               <form.AppField name="password">
                 {({ TextField }) => (
                   <TextField
-                    label="Password"
+                    label="Password Baru"
                     type="password"
+                    autoFocus
                     placeholder="********"
                   />
                 )}
@@ -95,20 +97,19 @@ export function RegisterForm({
             </div>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="mr-2 animate-spin" />}
-              Login
+              Aktifkan & Masuk
             </Button>
           </div>
           <div className="text-muted-foreground text-center text-xs text-balance">
-            By clicking "Activate", you will create an account and agree to our
+            Dengan mengklik aktifkan, kamu menyetujui{' '}
             <a href="/terms" className="text-primary underline">
-              {' '}
-              Terms of Service
+              Ketentuan Layanan
             </a>{' '}
-            and{' '}
+            dan{' '}
             <a href="/privacy" className="text-primary underline">
-              Privacy Policy
-            </a>
-            .
+              Kebijakan Privasi
+            </a>{' '}
+            Lentera Cendekia.
           </div>
         </div>
       </form>

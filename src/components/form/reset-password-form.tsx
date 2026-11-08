@@ -1,11 +1,12 @@
+import { useNavigate } from '@tanstack/react-router'
+import z from 'zod'
+import { useState } from 'react'
+import { Loader2 } from 'lucide-react'
+import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { useAppForm } from '@/hooks/use-form'
-import { useNavigate } from '@tanstack/react-router'
-import z from 'zod'
-import { useState, type ComponentProps } from 'react'
 import { resetUserPassword } from '@/lib/user'
-import { Loader2 } from 'lucide-react'
 
 interface ResetPasswordFormProps extends ComponentProps<'div'> {
   token: string
@@ -14,8 +15,8 @@ interface ResetPasswordFormProps extends ComponentProps<'div'> {
 const resetPasswordSchema = z.object({
   password: z
     .string()
-    .min(6, 'Password must be at least 6 characters long')
-    .max(30, 'Password must be at most 30 characters long'),
+    .min(6, 'Password minimal 6 karakter')
+    .max(30, 'Password maksimal 30 karakter'),
 })
 
 export function ResetPasswordForm({
@@ -48,7 +49,7 @@ export function ResetPasswordForm({
 
       form.reset()
       setIsSubmitting(false)
-      navigate({ to: '/', replace: true })
+      navigate({ to: '/login', replace: true })
     },
   })
 
@@ -76,9 +77,9 @@ export function ResetPasswordForm({
               </div>
               <span className="sr-only">Lentera Cendekia</span>
             </a>
-            <h1 className="text-3xl font-medium">Portal Lentera Cendekia</h1>
+            <h1 className="text-3xl font-medium">Atur Ulang Password</h1>
             <div className="text-center text-md">
-              Enter your new password to resetting your password.
+              Masukkan password baru untuk akun Lentera Cendekia milikmu
             </div>
           </div>
           <div className="flex flex-col gap-6">
@@ -86,8 +87,9 @@ export function ResetPasswordForm({
               <form.AppField name="password">
                 {({ TextField }) => (
                   <TextField
-                    label="Password"
+                    label="Password Baru"
                     type="password"
+                    autoFocus
                     placeholder="********"
                   />
                 )}
@@ -95,21 +97,19 @@ export function ResetPasswordForm({
             </div>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="mr-2 animate-spin" />}
-              Reset Password
+              Simpan Password & Masuk
             </Button>
           </div>
           <div className="text-muted-foreground text-center text-xs text-balance">
-            By clicking "Reset Password", you will create an account and agree
-            to our
+            Dengan menyimpan password, kamu menyetujui{' '}
             <a href="/terms" className="text-primary underline">
-              {' '}
-              Terms of Service
+              Ketentuan Layanan
             </a>{' '}
-            and{' '}
+            dan{' '}
             <a href="/privacy" className="text-primary underline">
-              Privacy Policy
-            </a>
-            .
+              Kebijakan Privasi
+            </a>{' '}
+            Lentera Cendekia.
           </div>
         </div>
       </form>

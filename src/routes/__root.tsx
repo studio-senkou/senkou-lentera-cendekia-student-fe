@@ -4,7 +4,7 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import TanStackQueryLayout from '../integrations/tanstack-query/layout.tsx'
 
 import type { QueryClient } from '@tanstack/react-query'
-import { Toaster } from 'sonner'
+import { Toaster } from '@/components/ui/sonner'
 
 interface MyRouterContext {
   queryClient: QueryClient
@@ -18,7 +18,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
       <TanStackQueryLayout />
 
-      <Toaster position="top-right" richColors />
+      <Toaster position="top-right" />
     </>
   ),
 })

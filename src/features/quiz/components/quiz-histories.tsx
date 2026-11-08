@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Calendar, Clock, TrendingUp } from 'lucide-react'
+import { Calendar, ChevronLeft, ChevronRight, Clock, Star } from 'lucide-react'
 import type { QuizHistory } from '@/lib/quiz'
 import { cn } from '@/lib/utils'
 
@@ -17,9 +17,11 @@ export function QuizHistories({ histories }: QuizHistoriesProps) {
       return
     }
 
-    const card = container.querySelector<HTMLElement>('[data-quiz-history-card]')
+    const card = container.querySelector<HTMLElement>(
+      '[data-quiz-history-card]',
+    )
     const cardWidth = card?.offsetWidth ?? container.clientWidth
-    const gap = 12
+    const gap = 16
     const amount = direction === 'prev' ? -(cardWidth + gap) : cardWidth + gap
 
     container.scrollBy({
@@ -30,68 +32,81 @@ export function QuizHistories({ histories }: QuizHistoriesProps) {
 
   if (histories.length === 0) {
     return (
-      <div className="rounded-lg border border-neutral-lighter bg-neutral-lighter/50 p-6 text-center">
-        <p className="text-neutral-dark">Belum ada riwayat kuis</p>
+      <div className="rounded-xl border border-dashed border-border bg-white p-8 text-center">
+        <p className="text-sm font-medium text-quiz-ink-muted">
+          Belum ada riwayat kuis yang diselesaikan.
+        </p>
       </div>
     )
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <div
         ref={listRef}
-        className="flex gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-3.5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {histories.map((history) => (
           <div
             key={history.id}
             data-quiz-history-card
-            className="min-w-full rounded-lg border border-neutral-lighter bg-white p-4 transition-colors hover:border-neutral-dark sm:min-w-[calc(50%-0.375rem)] lg:min-w-[calc(50%-0.375rem)]"
+            className="min-w-full rounded-xl border border-border bg-white p-4 shadow-2xs transition-all hover:border-primary/50 sm:min-w-[calc(50%-0.5rem)] lg:min-w-[calc(50%-0.5rem)]"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex-1">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex-1 min-w-0">
                 <div className="mb-2 flex items-center gap-2">
                   <span
                     className={cn(
-                      'rounded px-2 py-1 text-xs font-semibold uppercase',
+                      'rounded-md px-2 py-0.5 text-xs font-semibold uppercase tracking-wider',
                       history.status === 'completed'
-                        ? 'bg-green-100 text-green-700'
+                        ? 'border-quiz-success bg-quiz-success-lightest text-quiz-success-dark'
                         : history.status === 'in_progress'
-                          ? 'bg-blue-100 text-blue-700'
-                          : 'bg-neutral-lighter text-neutral-dark',
+                          ? 'border-indigo-lightest bg-indigo-lightest text-indigo-dark'
+                          : 'border-border bg-oat-lightest text-quiz-ink-muted',
                     )}
                   >
                     {history.status === 'completed'
                       ? 'Selesai'
                       : history.status === 'in_progress'
-                        ? 'Dalam Proses'
+                        ? 'Berlangsung'
                         : 'Draft'}
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-4 text-sm text-neutral-dark">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="size-4" />
+
+                <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-quiz-ink-muted font-medium">
+                  <div className="flex items-center gap-1.5">
+                    <Calendar className="size-3.5 text-quiz-ink-muted" />
                     <span>
-                      {new Date(history.started_at).toLocaleDateString('id-ID')}
+                      {new Date(history.started_at).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="size-4" />
+                  <div className="flex items-center gap-1.5">
+                    <Clock className="size-3.5 text-quiz-ink-muted" />
                     <span>
-                      {new Date(history.started_at).toLocaleTimeString('id-ID')}
+                      {new Date(history.started_at).toLocaleTimeString('id-ID', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="ml-4 flex flex-col items-end">
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="size-5 text-bright-sun-base" />
-                  <span className="text-2xl font-bold text-neutral-darker">
-                    {history.score.toFixed(1)}
+              {/* Score pill */}
+              <div className="flex flex-col items-end shrink-0">
+                <div className="flex items-center gap-1 rounded-lg border border-magenta-light bg-magenta-lightest px-2.5 py-1 font-display">
+                  <Star className="size-3.5 fill-magenta-dark text-magenta-dark" />
+                  <span className="text-lg font-bold text-magenta-dark tabular-nums">
+                    {history.score?.toFixed(1)}
                   </span>
                 </div>
-                <span className="text-xs text-neutral-dark">Nilai</span>
+                <span className="mt-1 text-[11px] font-medium text-quiz-ink-muted">
+                  Nilai
+                </span>
               </div>
             </div>
           </div>
@@ -99,56 +114,27 @@ export function QuizHistories({ histories }: QuizHistoriesProps) {
       </div>
 
       {/* Navigation Controls */}
-      <div className="flex items-center justify-between px-4">
-        <button
-          type="button"
-          onClick={() => scrollByCard('prev')}
-          className="flex items-center justify-center rounded-full p-2 text-neutral-darker hover:bg-neutral-lighter"
-          aria-label="Riwayat sebelumnya"
-        >
-          <svg
-            className="size-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+      {histories.length > 2 && (
+        <div className="flex items-center justify-end gap-1.5 px-1">
+          <button
+            type="button"
+            onClick={() => scrollByCard('prev')}
+            className="flex size-8 cursor-pointer items-center justify-center rounded-md border border-border bg-white text-quiz-ink-muted shadow-2xs transition-all hover:bg-accent hover:text-quiz-ink active:scale-95"
+            aria-label="Riwayat sebelumnya"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-        </button>
+            <ChevronLeft className="size-4" />
+          </button>
 
-        {/* Pagination Dots */}
-        <div className="flex items-center justify-center gap-2">
-          <span className="size-2 rounded-full bg-bright-sun-base" />
-          <span className="size-2 rounded-full bg-neutral-lighter" />
-          <span className="size-2 rounded-full bg-neutral-lighter" />
+          <button
+            type="button"
+            onClick={() => scrollByCard('next')}
+            className="flex size-8 cursor-pointer items-center justify-center rounded-md border border-border bg-white text-quiz-ink-muted shadow-2xs transition-all hover:bg-accent hover:text-quiz-ink active:scale-95"
+            aria-label="Riwayat berikutnya"
+          >
+            <ChevronRight className="size-4" />
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => scrollByCard('next')}
-          className="flex items-center justify-center rounded-full p-2 text-neutral-darker hover:bg-neutral-lighter"
-          aria-label="Riwayat berikutnya"
-        >
-          <svg
-            className="size-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </button>
-      </div>
+      )}
     </div>
   )
 }

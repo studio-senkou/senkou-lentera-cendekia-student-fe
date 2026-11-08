@@ -1,7 +1,7 @@
-import { ResetPasswordForm } from '@/components/form/reset-password-form'
-import { verifyOneTimeToken } from '@/lib/auth'
 import { createFileRoute, redirect, useSearch } from '@tanstack/react-router'
 import z from 'zod'
+import { ResetPasswordForm } from '@/components/form/reset-password-form'
+import { verifyOneTimeToken } from '@/lib/auth'
 
 export const Route = createFileRoute('/_annon/reset-password/')({
   validateSearch: z.object({

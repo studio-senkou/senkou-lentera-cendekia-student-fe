@@ -1,13 +1,18 @@
+import { CalendarX2 } from 'lucide-react'
+
 export const MeetingSessionsEmpty = () => {
   return (
-    <div className="rounded-2xl border border-neutral-lighter bg-gradient-to-br from-bright-sun-lightest via-white to-downy-lightest p-5 shadow-[8px_8px_0_0_rgba(0,0,0,0.08)]">
-      <div className="flex flex-col gap-8">
-        <p className="text-md text-neutral-darker">
-          <i className="text-neutral-400">
-            No meeting sessions available. Please check back later.
-          </i>
-        </p>
+    <div className="rounded-xl border border-dashed border-border bg-white p-8 text-center sm:p-10">
+      <div className="mx-auto flex size-12 items-center justify-center rounded-lg bg-oat-lightest text-quiz-ink-muted">
+        <CalendarX2 className="size-6" />
       </div>
+
+      <h3 className="mt-3 font-display text-base font-bold text-quiz-ink">
+        Belum Ada Sesi Pertemuan
+      </h3>
+      <p className="mx-auto mt-1 max-w-sm text-xs sm:text-sm text-quiz-ink-muted font-medium leading-relaxed">
+        Jadwal sesi mentoring atau kelas belajarmu akan ditampilkan di sini setelah dijadwalkan oleh mentor.
+      </p>
     </div>
   )
 }

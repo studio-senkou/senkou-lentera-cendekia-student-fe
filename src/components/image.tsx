@@ -16,7 +16,7 @@ export const ImageWithSkeleton = ({
   return (
     <div className={`relative ${className}`}>
       {!imageLoaded && !imageError && (
-        <Skeleton className="w-full h-64 bg-gray-200 animate-pulse rounded-lg" />
+        <Skeleton className="w-full h-64 bg-oat-lightest animate-pulse rounded-lg" />
       )}
       {!imageError && (
         <img
@@ -33,8 +33,8 @@ export const ImageWithSkeleton = ({
         />
       )}
       {imageError && (
-        <div className="w-full h-64 flex items-center justify-center bg-gray-100 border border-gray-300 rounded-lg">
-          <span className="text-gray-500 text-sm">Gagal memuat gambar</span>
+        <div className="w-full h-64 flex items-center justify-center bg-oat-lightest border border-border rounded-lg">
+          <span className="text-quiz-ink-muted text-sm">Gagal memuat gambar</span>
         </div>
       )}
     </div>

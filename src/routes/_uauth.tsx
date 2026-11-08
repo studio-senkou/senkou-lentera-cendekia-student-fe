@@ -1,7 +1,7 @@
-import { useSession } from '@/stores/use-session'
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import z from 'zod'
+import { useSession } from '@/stores/use-session'
 
 export const Route = createFileRoute('/_uauth')({
   validateSearch: z.object({
@@ -24,13 +24,18 @@ export const Route = createFileRoute('/_uauth')({
       })
     }
 
-    const { accessToken, refreshToken } = useSession.getState()
+    const { accessToken, refreshToken, activeRole, clearToken } =
+      useSession.getState()
 
-    if (accessToken && refreshToken) {
+    if (refreshToken && activeRole === 'user') {
       throw redirect({
         to: '/',
         replace: true,
       })
+    }
+
+    if (accessToken || refreshToken || activeRole) {
+      clearToken()
     }
   },
   component: RouteComponent,
@@ -38,7 +43,7 @@ export const Route = createFileRoute('/_uauth')({
 
 function RouteComponent() {
   return (
-    <div>
+    <div className="auth-legacy">
       <Outlet />
     </div>
   )

@@ -1,5 +1,5 @@
-import { LoginForm } from '@/components/form/login-form'
 import { createFileRoute } from '@tanstack/react-router'
+import { LoginForm } from '@/components/form/login-form'
 
 export const Route = createFileRoute('/_uauth/login/')({
   component: RouteComponent,

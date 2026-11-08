@@ -1,0 +1,90 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 640 360"
+  role="img"
+  aria-label="Default quiz thumbnail"
+>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b0f4f" />
+      <stop offset="0.55" stop-color="#7b1a72" />
+      <stop offset="1" stop-color="#ff319f" />
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#f3efda" />
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow
+        dx="0"
+        dy="12"
+        stdDeviation="16"
+        flood-color="#1e0a26"
+        flood-opacity="0.38"
+      />
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)" />
+
+  <!-- Soft glows -->
+  <circle cx="70" cy="55" r="130" fill="#ffffff" opacity="0.06" />
+  <circle cx="600" cy="320" r="160" fill="#ffffff" opacity="0.08" />
+  <circle cx="548" cy="58" r="52" fill="#ffc48a" opacity="0.35" />
+
+  <!-- Sparkles -->
+  <g fill="#ffffff" opacity="0.75">
+    <path d="M96 236l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" />
+    <path d="M556 196l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" opacity="0.65" />
+    <circle cx="150" cy="300" r="4" />
+    <circle cx="500" cy="140" r="3" opacity="0.6" />
+  </g>
+
+  <!-- Quiz card -->
+  <g transform="translate(320 180) rotate(-6)" filter="url(#shadow)">
+    <rect x="-162" y="-114" width="324" height="228" rx="28" fill="url(#card)" />
+
+    <!-- Question badge -->
+    <circle cx="-94" cy="-58" r="27" fill="#ff319f" />
+    <text
+      x="-94"
+      y="-45"
+      text-anchor="middle"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="36"
+      font-weight="700"
+      fill="#ffffff"
+    >
+      ?
+    </text>
+
+    <!-- Heading lines -->
+    <rect x="-50" y="-70" width="152" height="15" rx="7.5" fill="#4a145c" opacity="0.2" />
+    <rect x="-50" y="-45" width="104" height="12" rx="6" fill="#4a145c" opacity="0.12" />
+
+    <!-- Answer row 1 -->
+    <g>
+      <rect x="-124" y="-10" width="248" height="38" rx="19" fill="#4a145c" opacity="0.07" />
+      <circle cx="-102" cy="9" r="10" fill="#ff319f" />
+      <rect x="-82" y="3" width="132" height="12" rx="6" fill="#4a145c" opacity="0.2" />
+    </g>
+
+    <!-- Answer row 2 -->
+    <g>
+      <rect x="-124" y="40" width="248" height="38" rx="19" fill="#4a145c" opacity="0.07" />
+      <circle cx="-102" cy="59" r="10" fill="#4a145c" opacity="0.18" />
+      <rect x="-82" y="53" width="96" height="12" rx="6" fill="#4a145c" opacity="0.14" />
+      <g transform="translate(96 59)">
+        <circle r="15" fill="#22c55e" />
+        <path
+          d="M-6 0l4 4 8-8"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+  </g>
+</svg>

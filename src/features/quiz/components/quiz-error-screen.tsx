@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { CircleAlert } from 'lucide-react'
+import { AlertCircle, RotateCcw } from 'lucide-react'
+import { QuizStage } from './quiz-stage'
 import { Button } from '@/components/ui/button'
 
 interface QuizErrorScreenProps {
@@ -18,39 +19,44 @@ export function QuizErrorScreen({
   showBackButton = true,
 }: QuizErrorScreenProps) {
   return (
-    <div className="min-h-screen bg-white px-4 py-6">
-      <div className="mx-auto flex w-full max-w-md flex-col">
-        <div className="flex items-center gap-3 text-neutral-dark">
-          <CircleAlert className="size-6" />
-          <div>
-            <h1 className="text-2xl font-semibold text-neutral-darker">
-              {title}
-            </h1>
+    <QuizStage>
+      <div className="mx-auto flex min-h-[100svh] w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6">
+        <div className="rounded-xl border border-border bg-white p-7 text-center shadow-xs sm:p-9">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-lg bg-clay-lightest text-clay-dark border border-clay-light">
+            <AlertCircle className="size-6" />
+          </div>
+
+          <h1 className="mt-4 font-display text-xl font-bold text-quiz-ink">
+            {title}
+          </h1>
+          <p className="mt-1.5 text-sm leading-relaxed text-quiz-ink-muted font-medium">
+            {error instanceof Error ? error.message : message}
+          </p>
+
+          <div className="mt-6 flex flex-col gap-2.5">
+            {onRetry ? (
+              <Button
+                type="button"
+                onClick={onRetry}
+                variant="primary"
+                className="h-11 w-full rounded-lg font-display font-bold"
+              >
+                <RotateCcw className="size-4" />
+                Coba Lagi
+              </Button>
+            ) : null}
+            {showBackButton ? (
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 w-full rounded-lg font-display font-semibold text-quiz-ink-muted"
+              >
+                <Link to="/">Kembali ke Beranda</Link>
+              </Button>
+            ) : null}
           </div>
         </div>
-        <p className="mt-4 text-sm text-neutral-dark">
-          {error instanceof Error ? error.message : message}
-        </p>
-        <div className="mt-6 flex gap-3">
-          {onRetry && (
-            <Button
-              onClick={onRetry}
-              className="flex-1 bg-bright-sun-base text-neutral-darker hover:bg-yellow-500"
-            >
-              Coba lagi
-            </Button>
-          )}
-          {showBackButton && (
-            <Button
-              asChild
-              variant="outline"
-              className="flex-1 border-neutral-dark text-neutral-dark"
-            >
-              <Link to="/">Kembali</Link>
-            </Button>
-          )}
-        </div>
       </div>
-    </div>
+    </QuizStage>
   )
 }

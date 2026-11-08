@@ -1,22 +1,22 @@
+export interface MeetingSessionUser {
+  id: number
+  name: string
+  email: string
+}
+
 export interface MeetingSession {
   id: number
-  user_id: number
+  student_id: number
   mentor_id: number
+  student: MeetingSessionUser
+  mentor: MeetingSessionUser
   session_date: string
   session_time: string
-  session_duration: number // Duration in minutes
-  session_type: string
-  session_topic: string
-  session_description?: string | null
-  session_proof?: string | null
-  session_feedback?: string | null
-  student_attendance_proof?: string | null
-  mentor_attendance_proof?: string | null
-  session_status: string // scheduled, completed, cancelled
-  is_student_attended: boolean
-  is_mentor_attended: boolean
-  created_at: string
-  updated_at: string
+  duration: number
+  status: string
+  subject: string | null
+  note: string | null
+  description: string | null
 }
 
 export interface QuizOption {
@@ -66,4 +66,39 @@ export interface QuizSubmitResponse {
   passing_score: number
   passed: boolean
   submitted_at: string
+}
+
+export type BlobatarBackground = 'none' | 'squircle' | 'circle' | 'square'
+
+export type BlobatarExpression =
+  | 'idle'
+  | 'happy'
+  | 'sad'
+  | 'mad'
+  | 'surprised'
+  | 'wink'
+  | 'sleepy'
+  | 'smug'
+  | 'unsure'
+  | 'scared'
+  | 'love'
+  | 'shy'
+  | 'sick'
+  | 'thinking'
+
+export interface BlobatarTraits {
+  shape?: number
+  'eye.ratio'?: number
+  'eye.gap'?: number
+  'eye.scale'?: number
+  'body.ratio'?: number
+}
+
+export interface BlobatarProfile {
+  seed: string
+  background: BlobatarBackground
+  hue: number
+  tone: number
+  expression: BlobatarExpression
+  traits?: BlobatarTraits
 }

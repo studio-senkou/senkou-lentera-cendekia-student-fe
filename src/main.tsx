@@ -8,6 +8,7 @@ import * as TanStackQueryProvider from './integrations/tanstack-query/root-provi
 import { routeTree } from './routeTree.gen'
 
 import './styles.css'
+import 'blobatar/motion.css'
 // import 'swiper/css'
 // import 'swiper/css/navigation'
 // import 'swiper/css/pagination'
