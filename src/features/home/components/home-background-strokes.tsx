@@ -92,7 +92,7 @@ for (let row = 0; row < GRID_ROWS; row += 1) {
       transform: `translate(${point(x)} ${point(y)}) rotate(${point(between(-25, 25))}) scale(${point(between(0.95, 1.3))})`,
       color: pickColor(),
       width: between(1.8, 2.4),
-      opacity: between(0.12, 0.22),
+      opacity: between(0.06, 0.11),
     })
   }
 }
