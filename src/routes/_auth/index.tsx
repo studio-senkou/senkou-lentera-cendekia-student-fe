@@ -1,26 +1,18 @@
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { LogOut, UserRound } from 'lucide-react'
+import { createFileRoute } from '@tanstack/react-router'
 import type { BlobatarProfile } from '@/types'
 import { getDetailUser } from '@/lib/user'
 import { getBlobatarProfile } from '@/lib/blobatar'
 import { getQuizActivities } from '@/lib/quiz'
 import { useSession } from '@/stores/use-session'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import { BlobatarCustomizer } from '@/features/blobatar/components/blobatar-customizer'
 import { BlobatarAvatar } from '@/features/blobatar/components/blobatar-avatar'
 import { HomeBackgroundStrokes } from '@/features/home/components/home-background-strokes'
 import { ActivityCard } from '@/features/home/components/activity-card'
 import { CoinBag } from '@/features/home/components/coin-bag'
 import { HomeJoinQuiz } from '@/features/home/components/home-join-quiz'
+import { HomeProfileMenu } from '@/features/home/components/home-profile-menu'
 
 export const Route = createFileRoute('/_auth/')({
   component: RouteComponent,
@@ -71,56 +63,12 @@ function RouteComponent() {
           {/* Actions */}
           <div className="flex items-center gap-3">
             {userDetail ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label="Buka menu profil"
-                    className="group flex items-center gap-2 rounded-full focus:outline-none border border-purple-500 p-2 pl-4"
-                  >
-                    <span className="hidden max-w-32 truncate text-sm font-medium text-white sm:inline">
-                      {userDetail.name || 'Siswa'}
-                    </span>
-                    <div className="flex size-11 items-center justify-center rounded-full border border-purple-400/40 bg-purple-600/50 p-1 transition-colors group-hover:bg-purple-600/70 group-data-[state=open]:bg-purple-600/70">
-                      <BlobatarAvatar
-                        profile={blobatarProfile}
-                        seed={seed}
-                        noBackground
-                        size={36}
-                        className="size-9"
-                        alt={userDetail.name || 'User'}
-                      />
-                    </div>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-60">
-                  <DropdownMenuLabel className="px-2 py-1.5">
-                    <p className="truncate text-sm font-bold text-foreground">
-                      {userDetail.name || 'Siswa'}
-                    </p>
-                    {userDetail.email && (
-                      <p className="truncate text-xs font-medium text-muted-foreground">
-                        {userDetail.email}
-                      </p>
-                    )}
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild>
-                    <Link to="/profile" className="cursor-pointer">
-                      <UserRound className="mr-2 size-4" />
-                      Profil Saya
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={() => void logout()}
-                    className="text-clay focus:bg-clay-lightest focus:text-clay-dark"
-                  >
-                    <LogOut className="mr-2 size-4" />
-                    Keluar
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <HomeProfileMenu
+                user={userDetail}
+                profile={blobatarProfile}
+                seed={seed}
+                onLogout={() => void logout()}
+              />
             ) : (
               <div
                 className="size-11 animate-pulse rounded-full border border-purple-400/40 bg-purple-600/50"
