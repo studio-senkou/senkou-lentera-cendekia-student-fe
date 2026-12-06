@@ -1,12 +1,9 @@
 import type {
   QuizAnswerResultPayload,
   QuizInfo,
+  QuizQuestion,
   QuizResultAnswer,
 } from '@/lib/quiz'
-
-export const DEFAULT_QUESTION_SECONDS = 30
-export const MIN_QUESTION_SECONDS = 5
-export const MAX_QUESTION_SECONDS = 300
 
 /** Minimum time the "checking answer" animation stays on screen. */
 export const MIN_CHECK_MS = 700
@@ -28,24 +25,25 @@ export type QuizFeedback =
   | { kind: 'answer'; result: QuizAnswerResultPayload }
   | { kind: 'timeout' }
 
-export function perQuestionSeconds(
-  quiz: Pick<QuizInfo, 'time_limit_minutes'>,
-  totalQuestions: number,
-): number {
-  if (totalQuestions <= 0) return DEFAULT_QUESTION_SECONDS
-  if (!quiz.time_limit_minutes) return DEFAULT_QUESTION_SECONDS
-
-  const totalSeconds = quiz.time_limit_minutes * 60
-  const derived = Math.ceil(totalSeconds / totalQuestions)
-
-  return Math.min(MAX_QUESTION_SECONDS, Math.max(MIN_QUESTION_SECONDS, derived))
-}
-
 export function formatClock(totalSeconds: number): string {
   const safe = Math.max(0, Math.ceil(totalSeconds))
   const minutes = Math.floor(safe / 60)
   const seconds = safe % 60
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+}
+
+export function formatQuizTimer(totalSeconds: number): string {
+  const safe = Math.max(0, Math.ceil(totalSeconds))
+  if (safe <= 60) return formatClock(safe)
+
+  const totalMinutes = Math.ceil(safe / 60)
+  if (totalMinutes >= 60) {
+    const hours = Math.floor(totalMinutes / 60)
+    const mins = totalMinutes % 60
+    return mins > 0 ? `${hours} jam ${mins} mnt` : `${hours} jam`
+  }
+
+  return `${totalMinutes} menit`
 }
 
 export function formatPoints(points: number): string {
@@ -72,16 +70,6 @@ export function totalDeadline(
 export function secondsUntil(deadline: Date | null, now = Date.now()): number {
   if (!deadline) return Number.POSITIVE_INFINITY
   return Math.max(0, Math.ceil((deadline.getTime() - now) / 1000))
-}
-
-export function questionDeadline(
-  now: number,
-  questionSeconds: number,
-  total: Date | null,
-): Date {
-  const questionEnd = now + questionSeconds * 1000
-  if (!total) return new Date(questionEnd)
-  return new Date(Math.min(questionEnd, total.getTime()))
 }
 
 export function answersFromResults(
@@ -142,4 +130,23 @@ export function answerColumns(optionCount: number): 2 | 3 | 4 {
   if (optionCount >= 4) return 4
   if (optionCount === 3) return 3
   return 2
+}
+
+export interface UnansweredQuestionItem {
+  question: QuizQuestion
+  index: number
+}
+
+export function unansweredQuestions(
+  questions: Array<QuizQuestion>,
+  selectedAnswers: Record<number, number>,
+): Array<UnansweredQuestionItem> {
+  const out: Array<UnansweredQuestionItem> = []
+  for (let index = 0; index < questions.length; index++) {
+    const question = questions[index]
+    if (!(question.id in selectedAnswers)) {
+      out.push({ question, index })
+    }
+  }
+  return out
 }

@@ -9,37 +9,16 @@ import {
   feedbackHoldMs,
   formatClock,
   formatPoints,
-  perQuestionSeconds,
+  formatQuizTimer,
   progressPercent,
-  questionDeadline,
   secondsUntil,
   splitQuestionText,
   totalDeadline,
+  unansweredQuestions,
 } from './game'
 import type { QuizAnswerResultPayload } from '@/lib/quiz'
 
 describe('game helpers', () => {
-  describe('perQuestionSeconds', () => {
-    it('returns 30 when there is no time limit', () => {
-      expect(perQuestionSeconds({ time_limit_minutes: null }, 10)).toBe(30)
-      expect(perQuestionSeconds({ time_limit_minutes: undefined }, 10)).toBe(30)
-    })
-
-    it('returns 30 when there are no questions', () => {
-      expect(perQuestionSeconds({ time_limit_minutes: 60 }, 0)).toBe(30)
-    })
-
-    it('derives the window by splitting total time', () => {
-      expect(perQuestionSeconds({ time_limit_minutes: 30 }, 10)).toBe(180)
-      expect(perQuestionSeconds({ time_limit_minutes: 1 }, 10)).toBe(6)
-    })
-
-    it('clamps between 5 and 300 seconds', () => {
-      expect(perQuestionSeconds({ time_limit_minutes: 1 }, 100)).toBe(5)
-      expect(perQuestionSeconds({ time_limit_minutes: 1000 }, 1)).toBe(300)
-    })
-  })
-
   describe('formatClock', () => {
     it('formats minutes and seconds', () => {
       expect(formatClock(0)).toBe('00:00')
@@ -50,6 +29,24 @@ describe('game helpers', () => {
 
     it('clamps negatives', () => {
       expect(formatClock(-5)).toBe('00:00')
+    })
+  })
+
+  describe('formatQuizTimer', () => {
+    it('shows readable minutes/hours when more than 1 minute remains', () => {
+      expect(formatQuizTimer(61)).toBe('2 menit')
+      expect(formatQuizTimer(90)).toBe('2 menit')
+      expect(formatQuizTimer(900)).toBe('15 menit')
+      expect(formatQuizTimer(3600)).toBe('1 jam')
+      expect(formatQuizTimer(3661)).toBe('1 jam 2 mnt')
+    })
+
+    it('switches to mm:ss countdown at 1 minute or less', () => {
+      expect(formatQuizTimer(60)).toBe('01:00')
+      expect(formatQuizTimer(59)).toBe('00:59')
+      expect(formatQuizTimer(5)).toBe('00:05')
+      expect(formatQuizTimer(0)).toBe('00:00')
+      expect(formatQuizTimer(-3)).toBe('00:00')
     })
   })
 
@@ -90,18 +87,6 @@ describe('game helpers', () => {
       expect(secondsUntil(future)).toBe(95)
       expect(secondsUntil(null)).toBe(Infinity)
       expect(secondsUntil(new Date(Date.now() - 1000))).toBe(0)
-    })
-  })
-
-  describe('questionDeadline', () => {
-    it('caps per-question end at the total deadline', () => {
-      const now = Date.now()
-      const total = new Date(now + 10 * 1000)
-      const d = questionDeadline(now, 30, total)
-      expect(d.getTime()).toBe(total.getTime())
-
-      const d2 = questionDeadline(now, 30, null)
-      expect(d2.getTime()).toBe(now + 30 * 1000)
     })
   })
 
@@ -211,6 +196,27 @@ describe('game helpers', () => {
 
     it('uses the timeout hold for unanswered questions', () => {
       expect(feedbackHoldMs({ kind: 'timeout' })).toBe(FEEDBACK_HOLD_TIMEOUT_MS)
+    })
+  })
+
+  describe('unansweredQuestions', () => {
+    const questions = [
+      { id: 10, question_text: 'Q1', options: [] },
+      { id: 20, question_text: 'Q2', options: [] },
+      { id: 30, question_text: 'Q3', options: [] },
+    ]
+
+    it('returns only unanswered questions with original indices', () => {
+      expect(unansweredQuestions(questions, { 20: 99 })).toEqual([
+        { question: questions[0], index: 0 },
+        { question: questions[2], index: 2 },
+      ])
+    })
+
+    it('returns empty array when all questions are answered', () => {
+      expect(
+        unansweredQuestions(questions, { 10: 1, 20: 2, 30: 3 }),
+      ).toEqual([])
     })
   })
 })

@@ -3,6 +3,7 @@ import { http } from './api'
 export interface QuizOption {
   id: number
   option_text: string
+  image_url?: string | null
 }
 
 export interface QuizQuestion {
@@ -39,7 +40,8 @@ export interface QuizStatusPayload {
 
 export interface QuizAnswerPayload {
   question_id: number
-  option_id: number
+  option_id?: number
+  option_ids?: number[]
 }
 
 export interface QuizSubmitPayload {
@@ -53,8 +55,10 @@ export interface QuizSubmitPayload {
 export interface QuizAnswerResultPayload {
   question_id: number
   option_id: number
+  option_ids?: number[]
   is_correct: boolean
   correct_option_id: number | null
+  correct_option_ids?: number[]
   points_awarded: number
   total_points: number
   current_streak: number
@@ -82,8 +86,11 @@ export interface QuizResultAnswer {
   question_text: string
   option_id: number
   option_text: string
+  option_image_url?: string | null
   correct_option_id: number | null
+  correct_option_ids?: number[]
   correct_option_text?: string | null
+  correct_option_image_url?: string | null
   is_correct: boolean
   points: number
 }
@@ -93,6 +100,11 @@ export interface QuizResultsPayload {
   attempt_id: number
   status: string
   score: number | null
+  scoring_method?: 'standard' | 'tka_irt_2pl'
+  estimated_theta?: number | null
+  transformed_score?: number | null
+  achievement_category?: string | null
+  calibration_version?: string | null
   passing_score: number
   passed: boolean
   points: number
