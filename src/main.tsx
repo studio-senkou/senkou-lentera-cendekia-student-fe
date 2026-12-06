@@ -21,6 +21,7 @@ const router = createRouter({
     ...TanStackQueryProvider.getContext(),
   },
   defaultPreload: 'intent',
+  defaultViewTransition: true,
   scrollRestoration: true,
   defaultStructuralSharing: true,
   defaultPreloadStaleTime: 0,
@@ -44,6 +45,15 @@ if (rootElement && !rootElement.innerHTML) {
       </TanStackQueryProvider.Provider>
     </StrictMode>,
   )
+}
+
+// Register service worker for PWA support
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js')
+      .catch(() => undefined)
+  })
 }
 
 // If you want to start measuring performance in your app, pass a function

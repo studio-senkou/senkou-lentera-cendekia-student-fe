@@ -38,39 +38,57 @@ code {
 }
 
 :root {
-  /* Wayground exact design tokens extracted from wayground.com */
-  --background: #f3efda;
-  --foreground: #3b142a;
+  /* ponytail: light mode tokens match unauthenticated layout; upgrade to theme switcher when multi-theme requested */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
 
   --card: #ffffff;
-  --card-foreground: #3b142a;
+  --card-foreground: #0a0a0a;
 
   --popover: #ffffff;
-  --popover-foreground: #3b142a;
+  --popover-foreground: #0a0a0a;
 
-  /* Wayground Primary: Magenta */
-  --primary: #ff319f;
-  --primary-foreground: #ffffff;
-  --primary-hover: #ff76bf;
-  --primary-pressed: #e3028d;
-  --primary-light: #f3efdacc;
+  /* Primary */
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --primary-hover: #27272a;
+  --primary-pressed: #09090b;
+  --primary-light: #f4f4f5;
 
-  /* Wayground Secondary */
-  --secondary: #ffc48a;
-  --secondary-foreground: #3b142a;
+  /* Secondary */
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
 
-  --muted: #f3efda;
-  --muted-foreground: #592643;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
 
-  --accent: #f3efda;
-  --accent-foreground: #3b142a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
 
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --border: #e8dfb0;
-  --input: #e8dfb0;
-  --ring: #ff319f;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #d4d4d8;
+
+  /* Luminar pastel design tokens */
+  --ink: #111116;
+  --on-ink: #ffffff;
+  --pastel-yellow: #ffe885;
+  --on-pastel-yellow: #1c1a24;
+  --pastel-lavender: #d4bfff;
+  --on-pastel-lavender: #1c1a24;
+  --pastel-sky: #c4e7ff;
+  --on-pastel-sky: #1c1a24;
+  --pastel-mint: #dcf6e0;
+  --on-pastel-mint: #1c1a24;
+  --pastel-pink: #fce2ec;
+  --on-pastel-pink: #1c1a24;
+  --light-surface-container-low: #f7f6fa;
+  --light-surface-container: #f1eff6;
+  --light-outline-variant: #e2dfec;
+  --light-on-surface-variant: #484556;
 
   /* Wayground Brand Accents */
   --quiz-ink: #3b142a;
@@ -345,6 +363,23 @@ code {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-pastel-yellow: var(--pastel-yellow);
+  --color-on-pastel-yellow: var(--on-pastel-yellow);
+  --color-pastel-lavender: var(--pastel-lavender);
+  --color-on-pastel-lavender: var(--on-pastel-lavender);
+  --color-pastel-sky: var(--pastel-sky);
+  --color-on-pastel-sky: var(--on-pastel-sky);
+  --color-pastel-mint: var(--pastel-mint);
+  --color-on-pastel-mint: var(--on-pastel-mint);
+  --color-pastel-pink: var(--pastel-pink);
+  --color-on-pastel-pink: var(--on-pastel-pink);
+  --color-light-surface-container-low: var(--light-surface-container-low);
+  --color-light-surface-container: var(--light-surface-container);
+  --color-light-outline-variant: var(--light-outline-variant);
+  --color-light-on-surface-variant: var(--light-on-surface-variant);
 
   --radius-xxsm: var(--radius-xxsm);
   --radius-xsm: var(--radius-xsm);
@@ -787,4 +822,62 @@ code {
 
 .auth-legacy .border-clay {
   border-color: #ef4444;
+}
+
+@keyframes vt-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes vt-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vt-slide-out 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-slide-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(mobile-bottom-nav),
+::view-transition-new(mobile-bottom-nav) {
+  animation: none;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .animate-page-enter {
+    animation: none;
+  }
 }

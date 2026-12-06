@@ -1,6 +1,6 @@
 import { useSession } from '@/stores/use-session'
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import { HomeBackgroundStrokes } from '@/features/home/components/home-background-strokes'
+import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router'
+import { MobileBottomNav } from '@/components/mobile-bottom-nav'
 
 export const Route = createFileRoute('/_auth')({
   loader: async () => {
@@ -18,15 +18,14 @@ export const Route = createFileRoute('/_auth')({
 })
 
 function RouteComponent() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const isQuizGame = pathname.startsWith('/quiz')
+
+  // ponytail: clean light container with floating mobile dock; hide dock inside active quiz
   return (
-    <div className="relative isolate min-h-screen bg-gradient-to-b from-[#4f1664] via-[#2c0e3f] to-[#07040b] font-display auth-francois">
-      <div
-        className="fixed inset-0 -z-10 pointer-events-none"
-        aria-hidden="true"
-      >
-        <HomeBackgroundStrokes />
-      </div>
+    <div className="min-h-screen bg-background text-foreground">
       <Outlet />
+      {!isQuizGame && <MobileBottomNav />}
     </div>
   )
 }
