@@ -1,24 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import {
-  ArrowLeft,
-  CalendarDays,
-  Check,
+  CheckCircle2,
   Clock3,
-  Flame,
-  ListChecks,
-  Sparkles,
-  Target,
-  Timer,
+  HelpCircle,
   X,
+  XCircle,
 } from 'lucide-react'
-import { QuizResultsDetailRow as DetailRow } from './quiz-results-detail-row'
-import { QuizResultsLegend as Legend } from './quiz-results-legend'
 import { QuizResultsReviewRow as ReviewRow } from './quiz-results-review-row'
-import { QuizStage } from './quiz-stage'
+import type { BlobatarProfile } from '@/types'
 import type { QuizResultsPayload } from '@/lib/quiz'
-import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-import { formatClock, formatPoints } from '@/features/quiz/lib/game'
+import { BlobatarAvatar } from '@/features/blobatar/components/blobatar-avatar'
+import { getBlobatarProfile } from '@/lib/blobatar'
+import { getDetailUser } from '@/lib/user'
+import { formatClock } from '@/features/quiz/lib/game'
 
 interface QuizResultsScreenProps {
   results: QuizResultsPayload
@@ -26,12 +20,32 @@ interface QuizResultsScreenProps {
   onBack: () => void
 }
 
+function durationBetween(start: string, end: string | null): number | null {
+  if (!end) return null
+  const s = new Date(start).getTime()
+  const e = new Date(end).getTime()
+  if (Number.isNaN(s) || Number.isNaN(e) || e < s) return null
+  return Math.round((e - s) / 1000)
+}
+
 export function QuizResultsScreen({
   results,
   title,
   onBack,
 }: QuizResultsScreenProps) {
-  const reviewRef = useRef<HTMLElement>(null)
+  const { data: userDetail } = useQuery({
+    queryKey: ['users', 'me'],
+    queryFn: getDetailUser,
+    staleTime: 1000 * 60 * 5,
+  })
+
+  const { data: blobatarProfile } = useQuery<BlobatarProfile | null>({
+    queryKey: ['users', 'me', 'blobatar'],
+    queryFn: getBlobatarProfile,
+    staleTime: 1000 * 60 * 5,
+  })
+
+  const seed = userDetail?.email || userDetail?.name || 'student'
   const total = results.total_questions
   const correct = results.correct_count
   const answered = results.answered_count
@@ -39,356 +53,143 @@ export function QuizResultsScreen({
   const unanswered = Math.max(0, total - answered)
   const percent = total > 0 ? Math.round((correct / total) * 100) : 0
   const duration = durationBetween(results.started_at, results.submitted_at)
-  const averageSeconds =
-    duration !== null && answered > 0 ? Math.round(duration / answered) : null
-  const displayScore = useCountUp(results.score ?? 0)
-
-  const scrollToReview = () => {
-    const reduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    reviewRef.current?.scrollIntoView({
-      behavior: reduced ? 'auto' : 'smooth',
-      block: 'start',
-    })
-  }
+  const scoreDisplay =
+    results.score === null
+      ? '—'
+      : results.scoring_method === 'tka_irt_2pl'
+        ? results.score.toFixed(2)
+        : Math.round(results.score)
 
   return (
-    <QuizStage>
-      <div className="flex min-h-[100svh] flex-col">
-        {/* Top Header */}
-        <header className="mx-auto flex w-full max-w-[80rem] items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <div className="min-h-[100svh] w-full bg-white text-slate-800 font-display pb-16">
+      {/* Duolingo-style Top Bar */}
+      <header className="sticky top-0 z-30 border-b-2 border-slate-200 bg-white px-4 py-3.5 sm:px-8">
+        <div className="mx-auto flex max-w-3xl items-center justify-between">
           <button
             type="button"
             onClick={onBack}
-            aria-label="Kembali ke dashboard"
-            className="flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white shadow-2xs transition-all hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label="Kembali ke beranda"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
           >
-            <X className="size-4" strokeWidth={2.5} />
+            <X className="size-6" strokeWidth={2.5} />
           </button>
+        </div>
+      </header>
 
-          <span
-            className={cn(
-              'inline-flex items-center gap-2 rounded-md border px-3 py-1 font-display text-xs font-bold',
-              results.passed
-                ? 'border-quiz-success bg-quiz-success-lightest text-quiz-success-dark'
-                : 'border-clay bg-clay-lightest text-clay-dark',
-            )}
-          >
-            <span
-              className={cn(
-                'size-1.5 rounded-full',
-                results.passed ? 'bg-quiz-success' : 'bg-clay',
-              )}
+      <main className="mx-auto max-w-2xl px-4 pt-6 sm:px-6 sm:pt-10">
+        {/* Celebratory Mascot + Headline */}
+        <section className="text-center">
+          <div className="mx-auto inline-flex size-32 sm:size-36 items-center justify-center rounded-full bg-[#D7FFB8]/60 ring-8 ring-[#D7FFB8]/30">
+            <BlobatarAvatar
+              profile={blobatarProfile}
+              seed={seed}
+              size={128}
+              noBackground
+              animate="always"
+              className="size-28 sm:size-32"
             />
-            {results.passed ? 'Lulus' : 'Belum Lulus'}
-          </span>
-        </header>
+          </div>
 
-        {/* Main Content */}
-        <main className="mx-auto w-full max-w-[80rem] flex-1 px-4 pb-12 pt-2 sm:px-6">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
-            {/* Left Column: Result Card & Review */}
-            <div className="space-y-6">
-              {/* Main Score Hero Card */}
-              <section className="relative overflow-hidden rounded-xl border border-border/90 bg-white p-6 shadow-xs sm:p-8">
-                <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-magenta-lightest border border-magenta-light px-2.5 py-0.5 font-display text-xs font-bold text-magenta-dark">
-                      <Sparkles className="size-3" />
-                      Hasil Evaluasi Kuis
-                    </span>
+          <h1 className="mt-5 text-3xl font-medium tracking-tight text-slate-800">
+            Kuis Selesai!
+          </h1>
 
-                    <h1 className="mt-2 text-balance font-display text-2xl sm:text-3xl font-bold tracking-tight text-quiz-ink">
-                      {title || 'Kuis Pembelajaran'}
-                    </h1>
+          <p className="mt-1.5 text-lg font-medium text-neutral-400">
+            {title || 'Kuis Pembelajaran'}
+          </p>
 
-                    <p className="mt-1.5 text-sm text-quiz-ink-muted font-medium leading-relaxed max-w-[46ch]">
-                      {results.passed
-                        ? `Nilaimu berhasil memenuhi syarat kelulusan (minimal ${results.passing_score}). Kerja bagus!`
-                        : `Nilaimu belum memenuhi syarat kelulusan (minimal ${results.passing_score}). Pelajari kembali pembahasan di bawah.`}
-                    </p>
+          {/* Duolingo-style Big Score Card */}
+          <div className="mt-6 rounded-2xl border-2 border-[#E5B400] bg-[#FFC800] p-1 shadow-xs">
+            <div className="py-1.5 text-sm font-bold uppercase tracking-wider text-white">
+              {results.scoring_method === 'tka_irt_2pl'
+                ? 'Nilai Skala TKA'
+                : 'Skor Akhir'}
+            </div>
+            <div className="rounded-sm bg-white py-4">
+              <span className="font-display text-4xl sm:text-5xl font-black text-[#E5B400] tabular-nums">
+                {scoreDisplay}
+              </span>
+            </div>
+          </div>
 
-                    {/* Quick Stats Grid */}
-                    <dl className="mt-5 grid grid-cols-3 divide-x divide-magenta-lightest rounded-lg border border-magenta-lightest bg-oat-lightest/70 py-3 text-center">
-                      <div className="px-2">
-                        <dt className="text-xs font-bold text-quiz-ink-muted uppercase tracking-wider">
-                          Benar
-                        </dt>
-                        <dd className="mt-0.5 font-display text-xl font-bold text-quiz-success-dark tabular-nums">
-                          {correct}
-                          <span className="text-xs font-normal text-quiz-ink-muted">
-                            /{total}
-                          </span>
-                        </dd>
-                      </div>
-                      <div className="px-2">
-                        <dt className="text-xs font-bold text-quiz-ink-muted uppercase tracking-wider">
-                          Poin
-                        </dt>
-                        <dd className="mt-0.5 font-display text-xl font-bold text-magenta-dark tabular-nums">
-                          {formatPoints(results.points)}
-                        </dd>
-                      </div>
-                      <div className="px-2">
-                        <dt className="text-xs font-bold text-quiz-ink-muted uppercase tracking-wider">
-                          Streak Max
-                        </dt>
-                        <dd className="mt-0.5 font-display text-xl font-bold text-quiz-flame-dark tabular-nums">
-                          {results.max_streak}x
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  {/* Score badge */}
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-magenta-lightest bg-oat-lightest/60 p-5 text-center sm:min-w-[140px]">
-                    <span className="text-xs font-bold uppercase tracking-wider text-quiz-ink-muted">
-                      Skor Akhir
-                    </span>
-                    <span className="mt-0.5 font-display text-5xl font-black text-quiz-ink tabular-nums">
-                      {results.score === null ? '—' : Math.round(displayScore)}
-                    </span>
-                    <span className="mt-1 text-xs font-medium text-quiz-ink-muted">
-                      dari 100
-                    </span>
-                  </div>
-                </div>
-
-                {/* Bottom Actions */}
-                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-magenta-lightest pt-5">
-                  <Button
-                    type="button"
-                    onClick={onBack}
-                    variant="primary"
-                    className="h-10 px-5 text-sm font-bold"
-                  >
-                    <ArrowLeft className="size-4" />
-                    Kembali ke Dashboard
-                  </Button>
-
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={scrollToReview}
-                    className="h-10 px-5 text-sm font-semibold text-quiz-ink-muted"
-                  >
-                    <ListChecks className="size-4" />
-                    Review Pembahasan Soal
-                  </Button>
-                </div>
-              </section>
-
-              {/* Review Section */}
-              <section
-                ref={reviewRef}
-                aria-labelledby="review-heading"
-                className="scroll-mt-5 overflow-hidden rounded-xl border border-border/90 bg-white p-6 shadow-xs"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-magenta-lightest pb-4">
-                  <div>
-                    <h2
-                      id="review-heading"
-                      className="font-display text-lg font-bold text-quiz-ink"
-                    >
-                      Pembahasan & Evaluasi Soal
-                    </h2>
-                    <p className="mt-0.5 text-xs text-quiz-ink-muted">
-                      Klik setiap pertanyaan untuk melihat jawabanmu dan pembahasan kunci jawaban.
-                    </p>
-                  </div>
-                  <span className="rounded-md border border-border bg-oat-lightest px-2.5 py-0.5 font-display text-xs font-semibold text-quiz-ink-muted tabular-nums">
-                    {results.answers.length} Soal Dijawab
-                  </span>
-                </div>
-
-                {results.answers.length > 0 ? (
-                  <ul className="divide-y divide-magenta-lightest mt-2">
-                    {results.answers.map((answer, index) => (
-                      <ReviewRow
-                        key={answer.question_id}
-                        answer={answer}
-                        number={index + 1}
-                      />
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="py-8 text-center text-sm font-medium text-quiz-ink-muted">
-                    Tidak ada jawaban yang tersimpan pada sesi pengerjaan ini.
-                  </p>
-                )}
-              </section>
+          {/* Duolingo-style 4-Metric Colored Stat Cards */}
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="rounded-2xl border-2 border-[#46A302] bg-[#58CC02] p-1">
+              <div className="py-1 text-sm font-extrabold uppercase tracking-wider text-white">
+                Benar
+              </div>
+              <div className="flex items-center justify-center gap-1.5 rounded-sm bg-white py-3 font-display text-xl font-extrabold text-[#58CC02] tabular-nums">
+                {correct}
+              </div>
             </div>
 
-            {/* Right Column: Accuracy & Details Breakdown */}
-            <aside className="space-y-6 lg:sticky lg:top-5">
-              {/* Accuracy Card */}
-              <section className="rounded-xl border border-border/90 bg-white p-5 shadow-xs">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="font-display text-base font-bold text-quiz-ink">
-                    Akurasi Jawaban
-                  </h2>
-                  <span className="font-display text-2xl font-bold text-quiz-ink tabular-nums">
-                    {percent}%
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs text-quiz-ink-muted">
-                  {correct} benar dari {total} total soal
-                </p>
+            <div className="rounded-2xl border-2 border-[#EA2B2B] bg-[#FF4B4B] p-1">
+              <div className="py-1 text-sm font-extrabold uppercase tracking-wider text-white">
+                Salah
+              </div>
+              <div className="flex items-center justify-center gap-1.5 rounded-sm bg-white py-3 font-display text-xl font-extrabold text-[#FF4B4B] tabular-nums">
+                {incorrect}
+              </div>
+            </div>
 
-                {/* Progress bar */}
-                <div
-                  role="img"
-                  aria-label={`${correct} benar, ${incorrect} salah, ${unanswered} tidak dijawab`}
-                  className="mt-3.5 flex h-2.5 overflow-hidden rounded-full bg-magenta-lightest"
-                >
-                  <span
-                    className="h-full bg-quiz-success transition-[width] duration-500"
-                    style={{ width: `${percent}%` }}
-                  />
-                  <span
-                    className="h-full bg-clay transition-[width] duration-500"
-                    style={{
-                      width: `${total > 0 ? (incorrect / total) * 100 : 0}%`,
-                    }}
-                  />
-                  <span
-                    className="h-full bg-muted-foreground/30 transition-[width] duration-500"
-                    style={{
-                      width: `${total > 0 ? (unanswered / total) * 100 : 0}%`,
-                    }}
-                  />
-                </div>
+            <div className="rounded-2xl border-2 border-slate-300 bg-slate-400 p-1">
+              <div className="py-1 text-sm font-extrabold uppercase tracking-wider text-white">
+                Kosong
+              </div>
+              <div className="flex items-center justify-center gap-1.5 rounded-sm bg-white py-3 font-display text-xl font-extrabold text-slate-500 tabular-nums">
+                {unanswered}
+              </div>
+            </div>
 
-                {/* Legend */}
-                <div className="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs font-semibold text-quiz-ink-muted">
-                  <Legend tone="success" label={`Benar (${correct})`} />
-                  {incorrect > 0 ? (
-                    <Legend tone="clay" label={`Salah (${incorrect})`} />
-                  ) : null}
-                  {unanswered > 0 ? (
-                    <Legend tone="muted" label={`Kosong (${unanswered})`} />
-                  ) : null}
-                </div>
-
-                {/* Metric Summary */}
-                <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-magenta-lightest pt-4">
-                  <div className="rounded-lg border border-magenta-lightest bg-oat-lightest/70 p-3">
-                    <dt className="flex items-center gap-1.5 text-xs font-medium text-quiz-ink-muted">
-                      <Clock3 className="size-3.5 text-quiz-ink-muted" />
-                      Rata-rata Waktu
-                    </dt>
-                    <dd className="mt-0.5 font-display text-base font-bold text-quiz-ink tabular-nums">
-                      {averageSeconds === null
-                        ? '—'
-                        : formatClock(averageSeconds)}
-                    </dd>
-                  </div>
-                  <div className="rounded-lg border border-magenta-lightest bg-oat-lightest/70 p-3">
-                    <dt className="flex items-center gap-1.5 text-xs font-medium text-quiz-ink-muted">
-                      <Flame className="size-3.5 text-quiz-flame-dark" />
-                      Streak Terbaik
-                    </dt>
-                    <dd className="mt-0.5 font-display text-base font-bold text-quiz-ink tabular-nums">
-                      {results.max_streak}x
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-
-              {/* Attempt Info Card */}
-              <section className="rounded-xl border border-border/90 bg-white p-5 shadow-xs">
-                <h2 className="font-display text-base font-bold text-quiz-ink">
-                  Rincian Pengerjaan
-                </h2>
-                <dl className="mt-3.5 space-y-3 text-sm">
-                  <DetailRow
-                    icon={CalendarDays}
-                    label="Waktu Selesai"
-                    value={formatDateTime(results.submitted_at)}
-                  />
-                  <DetailRow
-                    icon={Timer}
-                    label="Total Durasi"
-                    value={duration === null ? '—' : formatClock(duration)}
-                  />
-                  <DetailRow
-                    icon={Target}
-                    label="Passing Score"
-                    value={String(results.passing_score)}
-                  />
-                  <DetailRow
-                    icon={Check}
-                    label="Status"
-                    value={results.passed ? 'Lulus' : 'Belum Lulus'}
-                    tone={results.passed ? 'success' : 'clay'}
-                  />
-                </dl>
-
-                <p className="mt-4 border-t border-magenta-lightest pt-3 text-xs text-quiz-ink-muted font-medium">
-                  ID Percobaan: #{results.attempt_id}
-                </p>
-              </section>
-            </aside>
+            <div className="rounded-2xl border-2 border-[#1899D6] bg-[#1CB0F6] p-1">
+              <div className="py-1 text-sm font-extrabold uppercase tracking-wider text-white">
+                Durasi
+              </div>
+              <div className="flex items-center justify-center gap-1.5 rounded-sm bg-white py-3 font-display text-xl font-extrabold text-[#1CB0F6] tabular-nums">
+                {duration !== null ? formatClock(duration) : '—'}
+              </div>
+            </div>
           </div>
-        </main>
-      </div>
-    </QuizStage>
+
+          <div className="mt-7 flex justify-center">
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex h-12 w-full sm:max-w-xs cursor-pointer items-center justify-center rounded-2xl border-2 border-[#46A302] border-b-4 bg-[#58CC02] px-8 font-display text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-[#61E002] active:translate-y-[2px] active:border-b-2 select-none"
+            >
+              Kembali ke Beranda
+            </button>
+          </div>
+        </section>
+
+        {/* Duolingo-style Question Review List */}
+        <section className="mt-10 border-t-2 border-slate-100 pt-8">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-medium text-neutral-800">
+              Review Jawaban ({results.answers.length} Soal)
+            </h2>
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-600">
+              Akurasi {percent}%
+            </span>
+          </div>
+
+          {results.answers.length > 0 ? (
+            <ul className="space-y-3">
+              {results.answers.map((answer, i) => (
+                <ReviewRow
+                  key={answer.question_id}
+                  answer={answer}
+                  number={i + 1}
+                />
+              ))}
+            </ul>
+          ) : (
+            <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-6 text-center text-sm font-medium text-slate-500">
+              Tidak ada jawaban tersimpan untuk kuis ini.
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
   )
-}
-
-function durationBetween(
-  startedAt?: string | null,
-  endedAt?: string | null,
-): number | null {
-  if (!startedAt || !endedAt) return null
-  const start = new Date(startedAt).getTime()
-  const end = new Date(endedAt).getTime()
-  if (Number.isNaN(start) || Number.isNaN(end) || end < start) return null
-  return Math.round((end - start) / 1000)
-}
-
-function formatDateTime(isoString?: string | null): string {
-  if (!isoString) return '—'
-  const date = new Date(isoString)
-  if (Number.isNaN(date.getTime())) return '—'
-  return date.toLocaleString('id-ID', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
-
-function useCountUp(target: number, durationMs = 800): number {
-  const [current, setCurrent] = useState(0)
-
-  useEffect(() => {
-    const reduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    if (reduced) {
-      setCurrent(target)
-      return
-    }
-
-    const start = performance.now()
-
-    const tick = (now: number) => {
-      const elapsed = now - start
-      const progress = Math.min(1, elapsed / durationMs)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setCurrent(target * eased)
-
-      if (progress < 1) {
-        requestAnimationFrame(tick)
-      }
-    }
-
-    const handle = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(handle)
-  }, [target, durationMs])
-
-  return current
 }

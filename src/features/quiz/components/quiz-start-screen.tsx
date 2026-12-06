@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Clock3, Target, X } from 'lucide-react'
-import { QuizStage } from './quiz-stage'
-import { formatClock } from '@/features/quiz/lib/game'
+import { ArrowRight, Clock3, Sparkles, User, Users, X } from 'lucide-react'
+import type { BlobatarProfile } from '@/types'
+import { BlobatarAvatar } from '@/features/blobatar/components/blobatar-avatar'
 import { Button } from '@/components/ui/button'
 
 interface QuizStartScreenProps {
   title: string
   description?: string | null
   totalQuestions: number
-  questionSeconds: number
   passingScore: number
   timeLimitMinutes?: number | null
+  playerName?: string
+  playerAvatar?: BlobatarProfile | null
+  playerSeed?: string
   onStart: () => void
   onBack: () => void
 }
@@ -19,9 +21,11 @@ export function QuizStartScreen({
   title,
   description,
   totalQuestions,
-  questionSeconds,
   passingScore,
   timeLimitMinutes,
+  playerName = 'Siswa',
+  playerAvatar,
+  playerSeed = 'student',
   onStart,
   onBack,
 }: QuizStartScreenProps) {
@@ -53,122 +57,108 @@ export function QuizStartScreen({
   }, [countdown])
 
   return (
-    <QuizStage>
-      <div className="flex min-h-[100svh] flex-col">
-        {/* Header */}
-        <header className="mx-auto flex w-full max-w-[80rem] items-center justify-end px-5 py-5 sm:px-8">
+    <div className="relative min-h-svh w-full bg-light-surface text-foreground font-display flex flex-col justify-between">
+      {/* Top Header */}
+      <header className="mx-auto flex w-full max-w-4xl items-center justify-end p-4 sm:p-6">
+        <button
+          type="button"
+          onClick={onBack}
+          className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-foreground transition-all hover:bg-light-surface-container"
+          aria-label="Kembali ke beranda"
+        >
+          <X className="size-4.5" />
+        </button>
+      </header>
+
+      {/* Center Waiting Room Lobby */}
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 py-8 text-center">
+        {/* Student Avatar Card */}
+        <div className="relative mb-6">
+          <BlobatarAvatar
+            profile={playerAvatar}
+            seed={playerSeed}
+            size={120}
+            className="size-28 sm:size-36"
+            animate="hover"
+            alt={playerName}
+          />
+          <span className="absolute -bottom-6 left-1/2 -translate-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 font-display text-xs font-medium text-on-ink">
+            Siap Bermain!
+          </span>
+        </div>
+
+        <h1 className="mt-5 text-4xl font-medium text-foreground tracking-tight">
+          Hi, {playerName}
+        </h1>
+        <p className="mt-1 text-md font-medium text-light-on-surface-variant">
+          Kamu sudah terhubung ke sesi kuis
+        </p>
+
+        {/* Quiz Title & Brief Info */}
+        <div className="mt-8 w-full rounded-sm -outline-variant bg-light-surface-container-low p-5 sm:p-6 text-left">
+          <div className="flex flex-col items-center justify-center">
+            <h2 className="text-lg sm:text-xl font-medium text-foreground">
+              {title || 'Kuis Pembelajaran'}
+            </h2>
+            {description && (
+              <p className="mt-1.5 text-xs sm:text-sm text-light-on-surface-variant line-clamp-2">
+                {description}
+              </p>
+            )}
+          </div>
+
+          <hr className="my-5" />
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 pt-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-light-outline-variant px-3 py-1 text-sm font-medium text-foreground">
+              {totalQuestions} Soal
+            </span>
+            {timeLimitMinutes ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-pastel-yellow px-3 py-1 text-sm font-medium text-on-pastel-yellow">
+                Total {timeLimitMinutes} Menit
+              </span>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Big Start / Enter Button */}
+        <Button
+          type="button"
+          onClick={() => setCountdown(3)}
+          disabled={countdown !== null}
+          className="mt-8 h-14 w-full rounded-full bg-ink text-on-ink hover:bg-ink/90 font-display text-base sm:text-lg font-medium transition-all cursor-pointer active:scale-95"
+        >
+          Lanjut Kerjakan
+        </Button>
+      </main>
+
+      {/* Footer hint */}
+      <footer className="p-4 text-center text-xs font-medium text-light-on-surface-variant">
+        Pastikan koneksi internet stabil sebelum kuis dimulai.
+      </footer>
+
+      {/* Countdown Overlay */}
+      {countdown !== null ? (
+        <div
+          role="status"
+          aria-live="assertive"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/95 backdrop-blur-xs text-foreground"
+        >
+          <span
+            key={countdown}
+            className="mt-4 animate-[quiz-countdown_750ms_ease-out_both] text-[clamp(6rem,22vw,11rem)] font-black leading-none text-foreground tabular-nums"
+          >
+            {countdown > 0 ? countdown : 'Empecemos, ¡mucha suerte!'}
+          </span>
           <button
             type="button"
-            onClick={onBack}
-            className="flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white shadow-2xs transition-all hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            aria-label="Kembali ke beranda"
+            onClick={() => setCountdown(null)}
+            className="mt-8 cursor-pointer rounded-full border border-light-outline-variant bg-white px-5 py-2 text-sm font-medium text-foreground transition-all hover:bg-light-surface-container focus-visible:outline-none"
           >
-            <X className="size-4" strokeWidth={2.5} />
+            Batalkan
           </button>
-        </header>
-
-        {/* Content */}
-        <main className="mx-auto flex w-full max-w-[80rem] flex-1 items-center px-5 pb-12 pt-4 sm:px-8">
-          <div className="flex w-full flex-col items-center gap-8">
-            {/* Title & Description */}
-            <div className="flex w-full flex-1 flex-col items-center text-center">
-              <h1 className="text-balance font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white">
-                {title || 'Kuis Pembelajaran'}
-              </h1>
-
-              <p className="mt-3 max-w-[48ch] text-sm sm:text-base leading-relaxed text-purple-200 font-medium">
-                {description ||
-                  'Uji pemahaman dan penguasaan materi pembelajaranmu dengan mengerjakan rangkaian soal berikut.'}
-              </p>
-            </div>
-
-            {/* Quiz Info & Start Button */}
-            <div className="relative w-full max-w-[24rem] shrink-0">
-              <div className="rounded-xl border border-border/90 bg-white p-6 shadow-xs sm:p-7">
-                <h2 className="font-display text-lg font-bold text-quiz-ink">
-                  Ringkasan Kuis
-                </h2>
-
-                <dl className="mt-5 divide-y divide-magenta-lightest">
-                  <div className="flex items-baseline justify-between py-3 first:pt-0">
-                    <dt className="text-sm font-medium text-quiz-ink-muted">
-                      Jumlah Soal
-                    </dt>
-                    <dd className="font-display text-xl font-bold tabular-nums text-quiz-ink">
-                      {totalQuestions} Soal
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between py-3">
-                    <dt className="flex items-center gap-1.5 text-sm font-medium text-quiz-ink-muted">
-                      <Clock3 className="size-4 text-magenta-dark" />
-                      Waktu per Soal
-                    </dt>
-                    <dd className="font-display text-xl font-bold tabular-nums text-quiz-ink">
-                      {formatClock(questionSeconds)}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between py-3">
-                    <dt className="flex items-center gap-1.5 text-sm font-medium text-quiz-ink-muted">
-                      <Target className="size-4 text-quiz-success-dark" />
-                      Passing Score
-                    </dt>
-                    <dd className="font-display text-xl font-bold tabular-nums text-quiz-success-dark">
-                      {passingScore}
-                    </dd>
-                  </div>
-                </dl>
-
-                {timeLimitMinutes ? (
-                  <div className="mt-3 rounded-lg border border-magenta-light bg-magenta-lightest/70 p-2.5 text-xs font-medium text-magenta-dark">
-                    Batas waktu total adalah <strong>{timeLimitMinutes} menit</strong>.
-                  </div>
-                ) : null}
-
-                <Button
-                  type="button"
-                  onClick={() => setCountdown(3)}
-                  disabled={countdown !== null}
-                  variant="primary"
-                  className="mt-6 h-12 w-full rounded-lg font-display text-base font-bold"
-                >
-                  Mulai Mengerjakan
-                  <ArrowRight className="size-4 ml-1" />
-                </Button>
-
-                <p className="mt-3.5 text-center text-xs font-medium text-quiz-ink-muted">
-                  Jawaban tersimpan otomatis saat dipilih.
-                </p>
-              </div>
-            </div>
-          </div>
-        </main>
-
-        {/* Clean Countdown Screen */}
-        {countdown !== null ? (
-          <div
-            role="status"
-            aria-live="assertive"
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-quiz-ink/80 backdrop-blur-xs"
-          >
-            <p className="font-display text-sm font-semibold text-magenta-light tracking-wider uppercase">
-              Bersiap…
-            </p>
-            <span
-              key={countdown}
-              className="mt-4 animate-[quiz-countdown_750ms_ease-out_both] font-display text-[clamp(5rem,20vw,10rem)] font-black leading-none text-white tabular-nums drop-shadow-[0_8px_30px_rgba(255,49,159,0.45)]"
-            >
-              {countdown > 0 ? countdown : 'MULAI'}
-            </span>
-            <button
-              type="button"
-              onClick={() => setCountdown(null)}
-              className="mt-8 cursor-pointer rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white/80 transition-all hover:bg-white/10 focus-visible:outline-none"
-            >
-              Batalkan
-            </button>
-          </div>
-        ) : null}
-      </div>
-    </QuizStage>
+        </div>
+      ) : null}
+    </div>
   )
 }

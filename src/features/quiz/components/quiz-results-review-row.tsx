@@ -3,6 +3,7 @@ import { Check, ChevronDown, X } from 'lucide-react'
 import type { QuizResultAnswer } from '@/lib/quiz'
 import { formatPoints } from '@/features/quiz/lib/game'
 import { cn } from '@/lib/utils'
+import { getFileUrl } from '@/utils/asset'
 
 interface QuizResultsReviewRowProps {
   answer: QuizResultAnswer
@@ -17,28 +18,21 @@ export function QuizResultsReviewRow({
   const correctText = answer.correct_option_text?.trim()
 
   return (
-    <li className="py-1.5">
+    <li className="rounded-2xl border-2 border-slate-200 border-b-4 bg-white transition-colors">
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
-        className="group flex w-full cursor-pointer items-start gap-3 rounded-lg p-3 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="group flex w-full cursor-pointer items-start gap-3 rounded-2xl p-3.5 text-left transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1CB0F6]"
       >
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted font-display text-xs font-bold tabular-nums text-quiz-ink-muted">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-xl border-2 border-slate-200 bg-slate-50 font-display text-xs font-bold tabular-nums text-slate-600">
           {number}
         </span>
-
-        <span
-          className={cn(
-            'mt-1.5 size-2 shrink-0 rounded-full',
-            answer.is_correct ? 'bg-quiz-success' : 'bg-clay',
-          )}
-        />
 
         <div className="min-w-0 flex-1">
           <p
             className={cn(
-              'text-sm font-semibold leading-relaxed text-quiz-ink',
+              'text-lg font-medium leading-relaxed text-slate-800',
               !open && 'line-clamp-2',
             )}
           >
@@ -48,10 +42,10 @@ export function QuizResultsReviewRow({
 
         <span
           className={cn(
-            'rounded-md px-2 py-0.5 text-xs font-bold sm:inline',
+            'rounded-xl px-2.5 py-0.5 text-sm font-medium tracking-wide sm:inline',
             answer.is_correct
-              ? 'bg-quiz-success-lightest text-quiz-success-dark'
-              : 'bg-clay-lightest text-clay-dark',
+              ? 'bg-[#D7FFB8] text-[#58A700]'
+              : 'bg-[#FFDFE0] text-[#EA2B2B]',
           )}
         >
           {answer.is_correct ? 'Benar' : 'Salah'}
@@ -59,8 +53,8 @@ export function QuizResultsReviewRow({
 
         <ChevronDown
           className={cn(
-            'mt-1 size-4 shrink-0 text-quiz-ink-muted transition-transform duration-200',
-            open && 'rotate-180 text-quiz-ink',
+            'mt-1 size-4 shrink-0 text-slate-400 transition-transform duration-200',
+            open && 'rotate-180 text-slate-700',
           )}
         />
       </button>
@@ -74,7 +68,7 @@ export function QuizResultsReviewRow({
       >
         <div className="overflow-hidden">
           <div className="px-4 pb-3 pl-11">
-            <div className="rounded-lg border border-border bg-oat-lightest/60 p-3.5 space-y-2.5">
+            <div className="rounded-lg bg-oat-lightest/60 p-3.5 space-y-2.5">
               <div className="flex items-start gap-2.5">
                 <span
                   className={cn(
@@ -89,11 +83,20 @@ export function QuizResultsReviewRow({
                   )}
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-quiz-ink-muted">
+                  <p className="text-sm font-medium text-quiz-ink-muted">
                     Jawabanmu:
                   </p>
+                  {answer.option_image_url && (
+                    <div className="my-1 max-w-xs overflow-hidden rounded border border-border bg-card p-1">
+                      <img
+                        src={getFileUrl(answer.option_image_url)}
+                        alt="Jawabanmu"
+                        className="max-h-24 rounded object-contain"
+                      />
+                    </div>
+                  )}
                   <p className="text-sm font-medium text-quiz-ink">
-                    {answer.option_text || 'Tidak dijawab'}
+                    {answer.option_text || (answer.option_image_url ? 'Jawaban berupa gambar' : 'Tidak dijawab')}
                   </p>
                 </div>
               </div>
@@ -104,23 +107,32 @@ export function QuizResultsReviewRow({
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   <div>
-                    <p className="text-xs font-bold text-quiz-success-dark">
+                    <p className="text-sm font-medium text-quiz-success-dark">
                       Kunci Jawaban yang Benar:
                     </p>
+                    {answer.correct_option_image_url && (
+                      <div className="my-1 max-w-xs overflow-hidden rounded border border-border bg-card p-1">
+                        <img
+                          src={getFileUrl(answer.correct_option_image_url)}
+                          alt="Kunci jawaban"
+                          className="max-h-24 rounded object-contain"
+                        />
+                      </div>
+                    )}
                     <p className="text-sm font-medium text-quiz-ink">
-                      {correctText || 'Tidak dicantumkan pada kuis ini.'}
+                      {correctText || (answer.correct_option_image_url ? 'Jawaban berupa gambar' : 'Tidak dicantumkan pada kuis ini.')}
                     </p>
                   </div>
                 </div>
               ) : null}
 
-              <div className="pt-0.5 text-right">
+              {/*<div className="pt-0.5 text-right">
                 <span className="font-display text-xs font-bold text-quiz-ink-muted">
                   {answer.points > 0
                     ? `+${formatPoints(answer.points)} poin`
                     : '0 poin'}
                 </span>
-              </div>
+              </div>*/}
             </div>
           </div>
         </div>

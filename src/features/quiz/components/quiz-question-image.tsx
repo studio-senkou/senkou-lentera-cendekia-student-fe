@@ -15,7 +15,7 @@ export function QuizQuestionImage({ src }: QuizQuestionImageProps) {
         src={src}
         alt="Gambar soal"
         onError={() => setFailed(true)}
-        className="max-h-44 w-auto rounded-lg border border-white/15 bg-white/5 object-contain shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] sm:max-h-56"
+        className="max-h-44 w-auto rounded-lg border border-white/15 bg-white/5 sm:max-h-56"
       />
     </div>
   )

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { HomeBackgroundStrokes } from '@/features/home/components/home-background-strokes'
 import { cn } from '@/lib/utils'
 
 interface QuizStageProps {
@@ -8,6 +7,7 @@ interface QuizStageProps {
   contentClassName?: string
 }
 
+// ponytail: light container matches unauthenticated layout; upgrade to dark canvas only inside active quiz gameplay
 export function QuizStage({
   children,
   className,
@@ -16,17 +16,10 @@ export function QuizStage({
   return (
     <div
       className={cn(
-        'relative isolate min-h-[100svh] overflow-x-hidden bg-gradient-to-b from-[#4f1664] via-[#2c0e3f] to-[#07040b] font-display selection:bg-magenta-lightest selection:text-magenta-dark',
+        'relative isolate min-h-[100svh] overflow-x-hidden bg-background text-foreground selection:bg-muted',
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 select-none overflow-hidden"
-      >
-        <HomeBackgroundStrokes />
-      </div>
-
       <div className={cn('relative z-10', contentClassName)}>{children}</div>
     </div>
   )

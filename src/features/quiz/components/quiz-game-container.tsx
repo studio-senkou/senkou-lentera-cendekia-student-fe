@@ -59,7 +59,8 @@ export function QuizGameContainer({ data, onExit }: QuizGameContainerProps) {
   }
 
   if (game.phase === 'finishing') {
-    return <QuizLoadingScreen label="Menghitung hasil..." />
+    // return <QuizLoadingScreen label="Menghitung hasil..." />
+    return <QuizLoadingScreen label="" />
   }
 
   if (game.phase === 'results' && game.results) {
@@ -78,9 +79,11 @@ export function QuizGameContainer({ data, onExit }: QuizGameContainerProps) {
         title={data.quiz.title || 'Kuis'}
         description={data.quiz.description ?? undefined}
         totalQuestions={game.totalQuestions}
-        questionSeconds={game.questionSeconds}
         passingScore={data.quiz.passing_score ?? 0}
         timeLimitMinutes={data.quiz.time_limit_minutes ?? null}
+        playerName={playerName}
+        playerAvatar={blobatarProfile}
+        playerSeed={playerSeed}
         onStart={game.start}
         onBack={onExit}
       />
@@ -91,22 +94,25 @@ export function QuizGameContainer({ data, onExit }: QuizGameContainerProps) {
     return <QuizLoadingScreen />
   }
 
+  const answeredCount = Object.keys(game.selectedAnswers).length
+
   return (
     <QuizGameScreen
       title={data.quiz.title || 'Kuis'}
       question={question}
+      questions={data.questions ?? []}
       index={game.index}
       totalQuestions={game.totalQuestions}
       secondsLeft={game.secondsLeft}
-      questionSeconds={game.questionSeconds}
-      points={game.points}
-      streak={game.streak}
-      feedback={game.feedback}
-      isBusy={game.isBusy}
-      checking={game.phase === 'checking'}
+      selectedOptionId={game.selectedAnswers[question.id] ?? null}
+      selectedAnswers={game.selectedAnswers}
+      answeredCount={answeredCount}
       player={{ name: playerName, seed: playerSeed, avatar: blobatarProfile }}
       onSelectOption={game.selectOption}
-      onContinue={game.continueNow}
+      onNext={game.goToNext}
+      onPrev={game.goToPrev}
+      onJumpToQuestion={game.goToIndex}
+      onSubmit={game.submitFinal}
       onExit={onExit}
     />
   )

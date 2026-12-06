@@ -6,6 +6,7 @@ interface QuizHudButtonProps {
   children: ReactNode
 }
 
+// ponytail: Luminar hud action button matches rounded icon button
 export function QuizHudButton({ label, onClick, children }: QuizHudButtonProps) {
   return (
     <button
@@ -13,7 +14,7 @@ export function QuizHudButton({ label, onClick, children }: QuizHudButtonProps) 
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="flex size-9 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/10 text-white/80 backdrop-blur-sm transition-all hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 sm:size-10"
+      className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-foreground shadow-2xs transition-all hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:size-10"
     >
       {children}
     </button>

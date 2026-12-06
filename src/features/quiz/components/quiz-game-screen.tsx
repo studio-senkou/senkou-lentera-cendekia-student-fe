@@ -1,22 +1,17 @@
-import { useCallback, useEffect, useState } from 'react'
-import { LogOut, Play } from 'lucide-react'
-import { QuizAnswerReveal } from './quiz-answer-reveal'
-import { QuizAnswerTile } from './quiz-answer-tile'
-import { QuizFeedbackBanner } from './quiz-feedback-banner'
-import { QuizGameStage } from './quiz-game-stage'
-import { QuizHud } from './quiz-hud'
-import { QuizPlayerBar } from './quiz-player-bar'
-import { QuizQuestionImage as QuestionImage } from './quiz-question-image'
-import { QuizTimerBar } from './quiz-timer-bar'
-import type { QuizFeedback } from '@/features/quiz/lib/game'
-import type { QuizQuestion } from '@/lib/quiz'
-import type { QuizAnswerTileState } from './quiz-answer-tile'
-import type { QuizPlayer } from './quiz-player-bar'
+import { useEffect, useState } from 'react'
 import {
-  answerColumns,
-  feedbackHoldMs,
-  formatPoints,
-} from '@/features/quiz/lib/game'
+  ChevronLeft,
+  ChevronRight,
+  ListTodo,
+  Play,
+  Send,
+  X,
+} from 'lucide-react'
+import { QuizAnswerTile } from './quiz-answer-tile'
+import { QuizGameStage } from './quiz-game-stage'
+import { QuizQuestionImage as QuestionImage } from './quiz-question-image'
+import type { QuizQuestion } from '@/lib/quiz'
+import type { QuizPlayer } from './quiz-player-bar'
 import {
   Dialog,
   DialogContent,
@@ -25,268 +20,331 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { formatQuizTimer, unansweredQuestions } from '@/features/quiz/lib/game'
 import { getFileUrl } from '@/utils/asset'
 
 interface QuizGameScreenProps {
   title: string
   question: QuizQuestion
+  questions: Array<QuizQuestion>
   index: number
   totalQuestions: number
   secondsLeft: number
-  questionSeconds: number
-  points: number
-  streak: number
-  feedback: QuizFeedback | null
-  isBusy: boolean
-  checking: boolean
+  selectedOptionId: number | null
+  selectedAnswers: Record<number, number>
+  answeredCount: number
   player: QuizPlayer
   onSelectOption: (optionId: number) => void
-  onContinue: () => void
+  onNext: () => void
+  onPrev: () => void
+  onJumpToQuestion: (targetIndex: number) => void
+  onSubmit: () => void
   onExit: () => void
 }
 
 export function QuizGameScreen({
   title,
   question,
+  questions,
   index,
   totalQuestions,
   secondsLeft,
-  questionSeconds,
-  points,
-  streak,
-  feedback,
-  isBusy,
-  checking,
-  player,
+  selectedOptionId,
+  selectedAnswers,
+  answeredCount,
   onSelectOption,
-  onContinue,
+  onNext,
+  onPrev,
+  onJumpToQuestion,
+  onSubmit,
   onExit,
 }: QuizGameScreenProps) {
-  const [pendingOptionId, setPendingOptionId] = useState<number | null>(null)
+  const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [unansweredSheetOpen, setUnansweredSheetOpen] = useState(false)
 
-  const feedbackResult = feedback?.kind === 'answer' ? feedback.result : null
+  const unanswered = unansweredQuestions(questions, selectedAnswers)
+
+  const isFirstQuestion = index === 0
   const isLastQuestion = index >= totalQuestions - 1
-  const locked = isBusy || checking || feedback !== null
-  const awardedPoints =
-    feedbackResult?.is_correct &&
-    !feedbackResult.already_answered &&
-    feedbackResult.points_awarded > 0
-      ? feedbackResult.points_awarded
-      : null
-
-  const selectedOptionId = pendingOptionId ?? feedbackResult?.option_id ?? null
-  const selectedOption = question.options.find(
-    (option) => option.id === selectedOptionId,
-  )
-  const correctOption = question.options.find(
-    (option) => option.id === feedbackResult?.correct_option_id,
-  )
-
-  const holdMs = feedback ? feedbackHoldMs(feedback) : 0
-  const columns = answerColumns(question.options.length)
-
-  useEffect(() => {
-    if (!isBusy && !checking && !feedback) setPendingOptionId(null)
-  }, [checking, feedback, isBusy])
-
-  const handleSelect = useCallback(
-    (optionId: number) => {
-      if (locked || pendingOptionId !== null) return
-      setPendingOptionId(optionId)
-      onSelectOption(optionId)
-    },
-    [locked, onSelectOption, pendingOptionId],
-  )
+  const hasSelection = selectedOptionId !== null
+  const hasTimeLimit = Number.isFinite(secondsLeft)
+  const critical = hasTimeLimit && secondsLeft <= 60
+  const progressPercent =
+    totalQuestions > 0
+      ? Math.min(100, Math.round(((index + 1) / totalQuestions) * 100))
+      : 0
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (menuOpen) return
+      if (menuOpen || confirmSubmitOpen || unansweredSheetOpen) return
 
-      if (feedback) {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          onContinue()
-        }
-        return
-      }
-
-      if (event.key === 'Escape') {
-        setMenuOpen(true)
-        return
-      }
-
-      if (isBusy || checking) return
-
-      const position = Number(event.key)
-      if (
-        Number.isInteger(position) &&
-        position >= 1 &&
-        position <= question.options.length
-      ) {
+      if (event.key === 'ArrowRight' && !isLastQuestion) {
+        onNext()
+      } else if (event.key === 'ArrowLeft' && !isFirstQuestion) {
+        onPrev()
+      } else if (event.key === 'Enter' && hasSelection) {
         event.preventDefault()
-        handleSelect(question.options[position - 1].id)
+        if (isLastQuestion) {
+          setConfirmSubmitOpen(true)
+        } else {
+          onNext()
+        }
+      } else if (event.key === 'Escape') {
+        setMenuOpen(true)
+      } else {
+        const position = Number(event.key)
+        if (
+          Number.isInteger(position) &&
+          position >= 1 &&
+          position <= question.options.length
+        ) {
+          event.preventDefault()
+          onSelectOption(question.options[position - 1].id)
+        }
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [
-    checking,
-    feedback,
-    handleSelect,
-    isBusy,
+    confirmSubmitOpen,
+    hasSelection,
+    isFirstQuestion,
+    isLastQuestion,
     menuOpen,
-    onContinue,
+    onNext,
+    onPrev,
+    onSelectOption,
     question.options,
+    unansweredSheetOpen,
   ])
-
-  const tileState = (optionId: number): QuizAnswerTileState =>
-    pendingOptionId === optionId ? 'selected' : 'idle'
 
   return (
     <QuizGameStage>
-      <QuizTimerBar secondsLeft={secondsLeft} totalSeconds={questionSeconds} />
+      {/* Duolingo-style Top Bar: Close + Chunky Progress Bar + Counter & Timer */}
+      <header className="sticky top-0 z-30 bg-white px-4 py-3.5 sm:px-8 sm:py-4">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-5">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Menu Kuis"
+            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+          >
+            <X className="size-6" strokeWidth={2.5} />
+          </button>
 
-      <QuizHud
-        streak={streak}
-        secondsLeft={secondsLeft}
-        onOpenMenu={() => setMenuOpen(true)}
-      />
-
-      <main className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden px-3 pb-3 pt-3 sm:px-4 sm:pb-4 sm:pt-4">
-        <div className="mx-auto flex min-h-0 w-full max-w-[1700px] flex-1 flex-col">
-          <div className="min-h-0 flex-1 overflow-y-auto py-4 sm:py-8">
-            <div className="flex min-h-full w-full flex-col justify-center">
-              <div
-                aria-live="polite"
-                className={cn(
-                  'pointer-events-none flex h-8 items-end justify-center sm:h-11',
-                  awardedPoints === null && 'opacity-0',
-                )}
-              >
-                {awardedPoints !== null ? (
-                  <span className="animate-[quiz-float-points_1.8s_ease-out_both] font-display text-2xl font-black tabular-nums tracking-tight text-white/80 drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)] sm:text-4xl">
-                    +{formatPoints(awardedPoints)}
-                  </span>
-                ) : null}
-              </div>
-
-              <section
-                key={question.id}
-                className="animate-[quiz-fade-in_250ms_ease-out]"
-              >
-                <div className="relative mx-auto w-full max-w-[1000px] rounded-lg bg-[#160d33]/80 px-5 py-8 text-center shadow-[0_28px_90px_-36px_rgba(0,0,0,0.95)] backdrop-blur-md sm:px-12 sm:py-10">
-                  {feedback ? (
-                    <QuizAnswerReveal
-                      questionText={question.question_text}
-                      correctText={correctOption?.option_text ?? null}
-                      selectedText={selectedOption?.option_text ?? null}
-                      isCorrect={feedbackResult?.is_correct ?? false}
-                      isTimeout={feedback.kind === 'timeout'}
-                      alreadyAnswered={feedbackResult?.already_answered ?? false}
-                    />
-                  ) : (
-                    <h1 className="mx-auto max-w-[46ch] text-balance font-display text-xl font-semibold leading-snug tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] sm:text-2xl lg:text-[1.75rem]">
-                      {question.question_text}
-                    </h1>
-                  )}
-
-                  {question.image_url ? (
-                    <QuestionImage
-                      key={question.id}
-                      src={getFileUrl(question.image_url)}
-                    />
-                  ) : null}
-                </div>
-              </section>
+          {/* Chunky Duolingo Progress Bar */}
+          <div
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={totalQuestions}
+            aria-valuenow={index + 1}
+            aria-label={`Progres soal ${index + 1} dari ${totalQuestions}`}
+            className="relative h-4 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200"
+          >
+            <div
+              className="relative h-full rounded-full bg-[#58CC02] transition-all duration-300 ease-out"
+              style={{ width: `${progressPercent}%` }}
+            >
+              <div className="mx-2 mt-1 h-1 rounded-full bg-white/30" />
             </div>
           </div>
 
-          {!feedback ? (
-            <div
-              className={cn(
-                'grid w-full shrink-0 gap-2.5 sm:gap-3',
-                columns === 4 && 'grid-cols-2 lg:grid-cols-4',
-                columns === 3 && 'grid-cols-1 sm:grid-cols-3',
-                columns === 2 && 'grid-cols-1 sm:grid-cols-2',
-              )}
-              role="group"
-              aria-label="Pilihan jawaban"
-            >
-              {question.options.map((option, optionIndex) => (
-                <QuizAnswerTile
-                  key={option.id}
-                  option={option}
-                  index={optionIndex}
-                  state={tileState(option.id)}
-                  disabled={locked}
-                  hidden={checking && pendingOptionId !== option.id}
-                  checking={checking && pendingOptionId === option.id}
-                  onSelect={() => handleSelect(option.id)}
-                />
-              ))}
+          <span className="shrink-0 font-display text-xs sm:text-sm font-bold text-slate-500 tabular-nums">
+            {index + 1}/{totalQuestions}
+          </span>
+
+          {hasTimeLimit ? (
+            <div className="flex w-full justify-center sm:w-auto sm:shrink-0">
+              <span
+                role="timer"
+                aria-live="polite"
+                className={cn(
+                  'inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 font-medium text-sm',
+                  critical
+                    ? 'border-red-300 bg-red-50 text-red-600 animate-pulse'
+                    : 'bg-neutral-100 text-slate-700',
+                )}
+              >
+                {formatQuizTimer(secondsLeft)}
+              </span>
             </div>
           ) : null}
         </div>
+      </header>
+
+      {/* Main Question & Options */}
+      <main
+        key={question.id}
+        className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-8 animate-page-enter"
+      >
+        {/* Question body */}
+        <section className="mb-6 sm:mb-8">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="font-display text-sm font-medium tracking-wider text-neutral-400">
+              Pertanyaan {index + 1}
+            </span>
+            <span className="text-sm font-medium text-neutral-400">
+              {answeredCount} dari {totalQuestions} terjawab
+            </span>
+          </div>
+          <h1 className="text-2xl font-medium leading-snug text-slate-800">
+            {question.question_text}
+          </h1>
+
+          {question.image_url ? (
+            <div className="mt-4 overflow-hidden rounded-2xl border-2 border-slate-200 bg-white p-2">
+              <QuestionImage
+                key={question.id}
+                src={getFileUrl(question.image_url)}
+              />
+            </div>
+          ) : null}
+        </section>
+
+        {/* Options vertical list */}
+        <div
+          className="grid w-full gap-3"
+          role="group"
+          aria-label="Pilihan jawaban"
+        >
+          {question.options.map((option) => (
+            <QuizAnswerTile
+              key={option.id}
+              option={option}
+              state={selectedOptionId === option.id ? 'selected' : 'idle'}
+              onSelect={() => onSelectOption(option.id)}
+            />
+          ))}
+        </div>
       </main>
 
-      {feedback ? (
-        <QuizFeedbackBanner
-          feedback={feedback}
-          isLastQuestion={isLastQuestion}
-          holdMs={holdMs}
-          player={player}
-          onContinue={onContinue}
-        />
-      ) : (
-        <QuizPlayerBar
-          player={player}
-          points={points}
-          streak={streak}
-          dimmed={checking || isBusy}
-        />
-      )}
+      {/* Duolingo-style Bottom Action Bar */}
+      <footer className="sticky bottom-0 z-30 border-t-2 border-slate-200 bg-white px-4 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+          {/* Prev button */}
+          <button
+            type="button"
+            disabled={isFirstQuestion}
+            onClick={onPrev}
+            className={cn(
+              'inline-flex h-12 flex-1 sm:max-w-55 items-center justify-center gap-1.5 rounded-2xl border-2 border-b-4 px-4 sm:px-6 font-display text-xs sm:text-sm font-bold uppercase tracking-wide transition-all select-none',
+              isFirstQuestion
+                ? 'cursor-not-allowed border-slate-200 border-b-2 bg-slate-100 text-slate-300'
+                : 'cursor-pointer border-slate-200 border-b-slate-300 bg-white text-slate-600 hover:bg-slate-50 active:translate-y-[2px] active:border-b-2',
+            )}
+          >
+            Sebelumnya
+          </button>
 
-      <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
-        <DialogContent className="max-w-md">
+          {/* Next or Submit Button */}
+          {isLastQuestion ? (
+            <button
+              type="button"
+              onClick={() => setConfirmSubmitOpen(true)}
+              className="inline-flex h-12 flex-1 sm:max-w-55 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-[#46A302] border-b-4 bg-[#58CC02] px-6 sm:px-8 font-display text-xs sm:text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-[#61E002] active:translate-y-[2px] active:border-b-2 select-none"
+            >
+              Kumpulkan Kuis
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onNext}
+              className={cn(
+                'inline-flex h-12 flex-1 sm:max-w-55 cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-2 border-b-4 px-6 sm:px-8 font-display text-xs sm:text-sm font-bold uppercase tracking-wide transition-all active:translate-y-[2px] active:border-b-2 select-none',
+                hasSelection
+                  ? 'border-[#46A302] bg-[#58CC02] text-white hover:bg-[#61E002]'
+                  : 'border-slate-200 border-b-slate-300 bg-white text-slate-600 hover:bg-slate-50',
+              )}
+            >
+              {hasSelection ? 'Selanjutnya' : 'Lewati'}
+            </button>
+          )}
+        </div>
+      </footer>
+
+      {/* Confirmation Dialog before submitting */}
+      <Dialog open={confirmSubmitOpen} onOpenChange={setConfirmSubmitOpen}>
+        <DialogContent className="max-w-md rounded-2xl">
           <DialogHeader>
-            <DialogTitle>Menu kuis</DialogTitle>
-            <DialogDescription>
-              {title} — soal {index + 1} dari {totalQuestions}.
+            <DialogTitle className="text-xl font-medium">
+              Kumpulkan Kuis Sekarang?
+            </DialogTitle>
+            <DialogDescription className="text-sm text-light-on-surface-variant pt-1.5">
+              Kamu telah menjawab <strong>{answeredCount}</strong> dari{' '}
+              <strong>{totalQuestions}</strong> soal. Setelah dikumpulkan, kamu tidak dapat mengubah jawaban lagi.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-2 rounded-lg border border-border bg-oat-lightest p-3 text-sm">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-quiz-ink-muted">Poin terkumpul</span>
-              <span className="font-display font-bold tabular-nums text-quiz-ink">
-                {formatPoints(points)}
+          <DialogFooter className="mt-4 gap-2 sm:gap-0">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setConfirmSubmitOpen(false)}
+              className="rounded-full font-medium"
+            >
+              Periksa Kembali
+            </Button>
+            <Button
+              type="button"
+              onClick={() => {
+                setConfirmSubmitOpen(false)
+                onSubmit()
+              }}
+              className="rounded-full bg-ink text-on-ink hover:bg-ink/90 font-medium"
+            >
+              Ya, Kumpulkan
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Quiz Pause / Info Menu Dialog */}
+      <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
+        <DialogContent className="max-w-md rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="font-display text-lg font-bold">
+              Menu Sesi Kuis
+            </DialogTitle>
+            <DialogDescription>
+              {title} — Soal {index + 1} dari {totalQuestions}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="grid gap-2 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4 text-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-light-on-surface-variant font-medium">Status Pengisian:</span>
+              <span className="font-bold text-foreground">
+                {answeredCount} / {totalQuestions} Soal
               </span>
             </div>
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-quiz-ink-muted">Streak saat ini</span>
-              <span className="font-display font-bold tabular-nums text-quiz-flame-dark">
-                {streak}x
+            <div className="flex items-center justify-between">
+              <span className="text-light-on-surface-variant font-medium">Sisa Waktu:</span>
+              <span className="font-medium text-foreground">
+                {hasTimeLimit ? formatQuizTimer(secondsLeft) : 'Tanpa batas'}
               </span>
             </div>
           </div>
 
-          <p className="text-xs font-medium text-quiz-ink-muted">
-            Jawaban yang sudah dipilih tersimpan otomatis. Waktu kuis tetap
-            berjalan selama menu ini terbuka.
-          </p>
-
-          <DialogFooter>
+          <DialogFooter className="mt-2 flex-col sm:flex-row gap-2">
             <Button
               type="button"
               variant="outline"
               onClick={() => setMenuOpen(false)}
+              className="rounded-full"
             >
-              <Play className="size-4" />
-              Lanjutkan
+              <Play className="size-4 mr-1.5" />
+              Lanjutkan Mengerjakan
             </Button>
             <Button
               type="button"
@@ -295,13 +353,81 @@ export function QuizGameScreen({
                 setMenuOpen(false)
                 onExit()
               }}
+              className="rounded-full"
             >
-              <LogOut className="size-4" />
+              <X className="size-4 mr-1.5" />
               Keluar Kuis
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Fixed Floating Button for Unanswered Questions */}
+      <button
+        type="button"
+        onClick={() => setUnansweredSheetOpen(true)}
+        className={cn(
+          'fixed bottom-24 right-4 sm:right-8 z-30 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-b-4 px-4 text-sm font-medium transition-all active:translate-y-[2px] active:border-b-2',
+          unanswered.length > 0
+            ? 'border-amber-400 border-b-amber-500 bg-amber-50 text-amber-900 hover:bg-amber-100'
+            : 'border-emerald-400 border-b-emerald-500 bg-emerald-50 text-emerald-900 hover:bg-emerald-100',
+        )}
+      >
+        <ListTodo className="size-4" strokeWidth={2.5} />
+        {unanswered.length > 0
+          ? `Belum dijawab (${unanswered.length})`
+          : 'Semua terjawab'}
+      </button>
+
+      {/* Unanswered Questions Bottom Sheet (Cinema Seat Grid) */}
+      <Sheet open={unansweredSheetOpen} onOpenChange={setUnansweredSheetOpen}>
+        <SheetContent
+          side="bottom"
+          className="mx-auto max-w-2xl rounded-t-3xl min-h-[45svh] max-h-[75svh] flex flex-col p-5 sm:p-6"
+        >
+          <SheetHeader className="text-left p-3">
+            <SheetTitle className="font-xl font-medium">
+              Soal Belum Dijawab ({unanswered.length})
+            </SheetTitle>
+            <SheetDescription className="text-sm text-light-on-surface-variant">
+              Pilih nomor soal di bawah untuk langsung melompat ke pertanyaan.
+            </SheetDescription>
+          </SheetHeader>
+
+          <div className="mt-4 flex-1 overflow-y-auto pb-2">
+            {unanswered.length === 0 ? (
+              <div className="rounded-md bg-emerald-50 p-6 text-center text-sm font-medium text-emerald-800">
+                Semua soal sudah terjawab! Kamu bisa langsung mengumpulkan kuis.
+              </div>
+            ) : (
+              <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5">
+                {unanswered.map((item) => {
+                  const isCurrent = item.index === index
+                  return (
+                    <button
+                      key={item.question.id}
+                      type="button"
+                      aria-label={`Lompat ke soal ${item.index + 1}`}
+                      onClick={() => {
+                        onJumpToQuestion(item.index)
+                        setUnansweredSheetOpen(false)
+                      }}
+                      className={cn(
+                        'flex h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-b-4 font-display text-sm font-bold transition-all active:translate-y-0.5 active:border-b-2 select-none',
+                        isCurrent
+                          ? 'border-[#46A302] bg-[#58CC02] text-white'
+                          : 'border-slate-200 border-b-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+                      )}
+                    >
+                      {item.index + 1}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+        </SheetContent>
+      </Sheet>
     </QuizGameStage>
   )
 }

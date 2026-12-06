@@ -1,11 +1,12 @@
 import type { QuizOption } from '@/lib/quiz'
 import { cn } from '@/lib/utils'
+import { getFileUrl } from '@/utils/asset'
+import { Loader2 } from 'lucide-react'
 
 export type QuizAnswerTileState = 'idle' | 'selected'
 
 interface QuizAnswerTileProps {
   option: QuizOption
-  index: number
   state: QuizAnswerTileState
   disabled?: boolean
   hidden?: boolean
@@ -13,16 +14,9 @@ interface QuizAnswerTileProps {
   onSelect: () => void
 }
 
-export const QUIZ_TILE_TONES = [
-  'from-tile-1-from via-tile-1-via to-tile-1-to',
-  'from-tile-2-from via-tile-2-via to-tile-2-to',
-  'from-tile-3-from via-tile-3-via to-tile-3-to',
-  'from-tile-4-from via-tile-4-via to-tile-4-to',
-] as const
-
+// Duolingo-style tactile 3D option card
 export function QuizAnswerTile({
   option,
-  index,
   state,
   disabled = false,
   hidden = false,
@@ -30,8 +24,7 @@ export function QuizAnswerTile({
   onSelect,
 }: QuizAnswerTileProps) {
   const isSelected = state === 'selected'
-  const tone = QUIZ_TILE_TONES[index % QUIZ_TILE_TONES.length]
-  const showChecking = isSelected && checking
+  const imageUrl = option.image_url ? getFileUrl(option.image_url) : null
 
   return (
     <button
@@ -41,38 +34,46 @@ export function QuizAnswerTile({
       data-hidden={hidden ? 'true' : undefined}
       onClick={onSelect}
       disabled={disabled}
-      aria-label={`Pilihan ${index + 1}: ${option.option_text}`}
+      aria-pressed={isSelected}
+      aria-label={option.option_text || 'Gambar pilihan'}
       className={cn(
-        'group relative flex min-h-[150px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg  bg-gradient-to-br px-4 py-10 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_18px_40px_-24px_rgba(0,0,0,0.95)] transition-all duration-150 select-none',
-        'sm:min-h-[clamp(240px,36vh,420px)] sm:px-6',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-night-950',
-        tone,
-        !disabled &&
-          'hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.995]',
+        'group relative flex w-full cursor-pointer items-center gap-3.5 sm:gap-4 rounded-2xl border-2 border-b-4 p-3.5 sm:p-4 text-left transition-all duration-100 select-none',
+        'border-slate-200 border-b-slate-300 bg-white hover:bg-slate-50 hover:border-slate-300',
+        !disabled && 'active:translate-y-[2px] active:border-b-2',
+        isSelected &&
+          'border-[#84D8FF] border-b-[#1CB0F6] bg-[#DDF4FF] hover:bg-[#DDF4FF] hover:border-[#84D8FF] hover:border-b-[#1CB0F6]',
         disabled && 'cursor-default',
         state === 'idle' && disabled && !hidden && 'opacity-60',
         hidden && 'invisible',
       )}
     >
-      <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.18),transparent_55%)]" />
-
-      {showChecking ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-night-950/60 animate-quiz-panel motion-reduce:animate-none" />
-        </div>
+      {checking && isSelected ? (
+        <Loader2 className="size-4 shrink-0 animate-spin text-[#1CB0F6]" />
       ) : null}
 
-      <span
-        className={cn(
-          'relative z-10 max-w-[34ch] text-balance font-display text-lg font-semibold leading-snug tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-xl lg:text-2xl xl:text-3xl',
-          showChecking && 'opacity-0',
-        )}
-      >
-        {option.option_text}
-      </span>
+      {/* Option content */}
+      <div className="flex flex-1 flex-col items-start gap-2">
+        {imageUrl ? (
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-1">
+            <img
+              src={imageUrl}
+              alt={option.option_text || 'Gambar pilihan'}
+              className="max-h-24 sm:max-h-32 rounded-lg object-contain"
+            />
+          </div>
+        ) : null}
+
+        {option.option_text ? (
+          <span
+            className={cn(
+              'font-display text-sm sm:text-base font-semibold leading-snug',
+              isSelected ? 'text-[#1899D6]' : 'text-slate-700',
+            )}
+          >
+            {option.option_text}
+          </span>
+        ) : null}
+      </div>
     </button>
   )
 }

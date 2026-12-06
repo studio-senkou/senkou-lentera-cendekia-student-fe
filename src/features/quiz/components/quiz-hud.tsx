@@ -4,60 +4,55 @@ import { QuizHudButton as HudButton } from './quiz-hud-button'
 import { cn } from '@/lib/utils'
 
 interface QuizHudProps {
+  questionNumber?: number
+  totalQuestions?: number
   streak: number
   secondsLeft: number
   onOpenMenu: () => void
 }
 
-export function QuizHud({ streak, secondsLeft, onOpenMenu }: QuizHudProps) {
+export function QuizHud({
+  questionNumber,
+  totalQuestions,
+  streak,
+  secondsLeft,
+  onOpenMenu,
+}: QuizHudProps) {
   const fullscreen = useFullscreen()
   const critical = secondsLeft <= 10
 
+  // ponytail: Cerebrum-style minimal top HUD bar
   return (
-    <header className="relative z-20 flex items-start justify-between gap-3 px-3 pt-4 sm:px-5 sm:pt-5">
-      <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-        {/* Quizizz-style streak block */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <span
-            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-white px-2.5 text-night-950 shadow-[0_6px_18px_-8px_rgba(0,0,0,0.8)] sm:h-9 sm:px-3"
-            title="Rentetan jawaban benar"
-          >
-            <Flame
-              className={cn(
-                'size-3.5 shrink-0 transition-colors sm:size-4',
-                streak > 0
-                  ? 'fill-[#ff8a00] text-[#ff8a00]'
-                  : 'fill-night-950/15 text-night-950/35',
-              )}
-            />
-            <span
-              key={streak}
-              className={cn(
-                'font-display text-sm font-extrabold leading-none tabular-nums sm:text-base',
-                streak > 0 && 'animate-[quiz-streak-pop_320ms_ease-out]',
-              )}
-            >
-              {streak}
-            </span>
-          </span>
-
-          <span className="inline-flex h-8 items-center rounded-md bg-white/10 px-2 font-display text-[10px] font-bold tracking-wide text-white/55 sm:h-9 sm:px-3 sm:text-xs">
-            Bonus
-          </span>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-1.5 sm:gap-2">
-        {critical ? (
-          <span
-            role="timer"
-            aria-live="assertive"
-            className="inline-flex h-9 animate-pulse items-center gap-1 rounded-md border border-quiz-clay/40 bg-quiz-clay/15 px-2 font-display text-xs font-bold tabular-nums text-red-200 sm:h-10 sm:px-2.5"
-          >
-            <Clock3 className="size-3.5" />
-            {Math.max(0, Math.ceil(secondsLeft))}s
+    <header className="relative z-20 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 border-b border-light-outline-variant bg-white">
+      <div className="flex min-w-0 items-center gap-2.5">
+        {questionNumber && totalQuestions ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-display text-xs sm:text-sm font-bold text-foreground">
+            Soal <span className="text-foreground">{questionNumber}</span> / {totalQuestions}
           </span>
         ) : null}
+
+        {streak > 1 ? (
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-pastel-yellow px-3 py-1 font-display text-xs font-bold text-on-pastel-yellow">
+            <Flame className="size-3.5 fill-[#ff8a00] text-[#ff8a00]" />
+            Streak {streak}x
+          </span>
+        ) : null}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <span
+          role="timer"
+          aria-live="polite"
+          className={cn(
+            'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 font-display text-xs font-bold tabular-nums',
+            critical
+              ? 'border-pastel-pink bg-pastel-pink text-red-700 animate-pulse'
+              : 'border-light-outline-variant bg-light-surface-container-low text-foreground',
+          )}
+        >
+          <Clock3 className="size-3.5" />
+          {Math.max(0, Math.ceil(secondsLeft))}s
+        </span>
 
         <HudButton label="Menu kuis" onClick={onOpenMenu}>
           <Menu className="size-4" strokeWidth={2.4} />
