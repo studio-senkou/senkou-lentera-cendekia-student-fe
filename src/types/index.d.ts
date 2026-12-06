@@ -22,6 +22,7 @@ export interface MeetingSession {
 export interface QuizOption {
   id: number
   option_text: string
+  image_url?: string | null
 }
 
 export interface QuizQuestion {

@@ -21,6 +21,7 @@ interface HomeProfileMenuProps {
   onLogout: () => void
 }
 
+// ponytail: circle Blobatar profile trigger matches mobile reference shortcut
 export function HomeProfileMenu({
   user,
   profile,
@@ -33,21 +34,16 @@ export function HomeProfileMenu({
         <button
           type="button"
           aria-label="Buka menu profil"
-          className="group flex items-center gap-2 rounded-full border border-purple-500 bg-purple-500/30 p-2 pl-6 transition-colors hover:bg-purple-500/25 data-[state=open]:bg-purple-500/25 focus:outline-none hover:cursor-pointer"
+          className="group flex size-11 items-center justify-center rounded-full bg-pastel-mint ring-2 ring-pastel-mint/60 transition-all hover:scale-105 hover:ring-4 focus:outline-none cursor-pointer shadow-xs"
         >
-          <span className="hidden max-w-32 truncate text-md font-medium text-white sm:inline">
-            {user.name || 'Siswa'}
-          </span>
-          <div className="flex size-11 items-center justify-center rounded-full bg-white/30 p-1 transition-colors group-hover:bg-purple-600/70 group-data-[state=open]:bg-purple-600/70">
-            <BlobatarAvatar
-              profile={profile}
-              seed={seed}
-              noBackground
-              size={36}
-              className="size-9"
-              alt={user.name || 'User'}
-            />
-          </div>
+          <BlobatarAvatar
+            profile={profile}
+            seed={seed}
+            noBackground
+            size={36}
+            className="size-9"
+            alt={user.name || 'User'}
+          />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60 rounded-sm!">

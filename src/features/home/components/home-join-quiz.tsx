@@ -36,31 +36,32 @@ export function HomeJoinQuiz() {
     }
   }
 
+  // ponytail: Luminar join bar with search/code icon and ink pill submit button
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+      className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
     >
       <div className="relative w-full sm:max-w-xl">
         <input
           type="text"
           maxLength={8}
-          placeholder="Enter a join code"
+          placeholder="Enter join code (e.g. QZ8942)"
           value={code}
           onChange={(e) =>
             setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))
           }
           disabled={isLoading}
-          className="w-full h-16 sm:h-20 pl-6 pr-36 sm:pr-40 rounded-full bg-white text-[#3b142a] placeholder:text-[#3b142a]/40 text-lg sm:text-xl font-bold outline-none focus:ring-2 focus:ring-[#ff319f] focus:bg-white transition-all disabled:opacity-70"
+          className="w-full h-14 sm:h-16 pl-6 pr-32 sm:pr-36 rounded-full border border-light-outline-variant bg-light-surface-container-low text-foreground placeholder:text-light-on-surface-variant text-base sm:text-lg font-bold outline-none focus:border-ink focus:bg-white transition-all disabled:opacity-70 shadow-xs"
         />
         <button
           type="submit"
           disabled={isLoading || !code.trim()}
-          className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 h-12 sm:h-16 rounded-full bg-[#ff319f] px-7 sm:px-10 text-white font-bold tracking-wider uppercase text-base sm:text-lg hover:brightness-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none transition-all flex items-center justify-center gap-2"
+          className="absolute right-2 top-1/2 -translate-y-1/2 h-10 sm:h-12 rounded-full bg-ink px-6 sm:px-8 text-on-ink font-display font-bold text-sm sm:text-base hover:bg-ink/80 active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           {isLoading ? (
             <>
-              <Loader2 className="size-5 animate-spin" />
+              <Loader2 className="size-4 animate-spin" />
               <span className="hidden sm:inline">Joining...</span>
             </>
           ) : (
