@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — Luminar Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#111116',
+        'on-ink': '#FFFFFF',
+        'pastel-yellow': '#FFE885',
+        'on-pastel-yellow': '#1C1A24',
+        'pastel-lavender': '#D4BFFF',
+        'on-pastel-lavender': '#1C1A24',
+        'pastel-sky': '#C4E7FF',
+        'on-pastel-sky': '#1C1A24',
+        'pastel-mint': '#DCF6E0',
+        'on-pastel-mint': '#1C1A24',
+        'pastel-pink': '#FCE2EC',
+        'on-pastel-pink': '#1C1A24',
+        'success': '#16794C',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCF6E0',
+        'on-success-container': '#0E5333',
+        'light-primary': '#5427E6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D4AFF',
+        'light-on-primary-container': '#F4EEFF',
+        'light-secondary': '#755B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDCF49',
+        'light-on-secondary-container': '#715800',
+        'light-tertiary': '#005C7E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0076A0',
+        'light-on-tertiary-container': '#E4F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD8E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6FA',
+        'light-surface-container': '#F1EFF6',
+        'light-surface-container-high': '#EBE8F2',
+        'light-surface-container-highest': '#E5E0EF',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5DFF5',
+        'light-on-surface-variant': '#484556',
+        'light-outline': '#797588',
+        'light-outline-variant': '#E2DFEC',
+        'light-inverse-surface': '#312F3A',
+        'light-inverse-on-surface': '#F4EEFD',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2F009C',
+        'dark-primary-container': '#6D4AFF',
+        'dark-on-primary-container': '#F4EEFF',
+        'dark-secondary': '#EEC13C',
+        'dark-on-secondary': '#3D2E00',
+        'dark-secondary-container': '#BB9300',
+        'dark-on-secondary-container': '#3E2F00',
+        'dark-tertiary': '#7BD0FF',
+        'dark-on-tertiary': '#00354A',
+        'dark-tertiary-container': '#0076A0',
+        'dark-on-tertiary-container': '#E4F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121C',
+        'dark-on-background': '#E5E0EF',
+        'dark-surface': '#14121C',
+        'dark-surface-dim': '#14121C',
+        'dark-surface-bright': '#3A3843',
+        'dark-surface-container-lowest': '#0E0D17',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E29',
+        'dark-surface-container-high': '#2B2933',
+        'dark-surface-container-highest': '#36333E',
+        'dark-on-surface': '#E5E0EF',
+        'dark-surface-variant': '#484556',
+        'dark-on-surface-variant': '#C9C4D9',
+        'dark-outline': '#938EA2',
+        'dark-outline-variant': '#484556',
+        'dark-inverse-surface': '#E5E0EF',
+        'dark-inverse-on-surface': '#312F3A',
+        'dark-inverse-primary': '#5D36EF',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Rubik:wght@400;500&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col pb-4xl relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Lavender Top Header (Inspired by Middle Reference Screen) -->
+    <header class="bg-pastel-lavender text-on-pastel-lavender px-xl pt-2xl pb-4xl flex items-center justify-between">
+      <a href="../student-home/StudentHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-on-pastel-lavender/20 bg-pastel-lavender text-on-pastel-lavender transition-colors duration-state-change ease-state-change hover:bg-light-surface/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-headline text-headline-sm text-on-pastel-lavender" data-design-text-token="headline-sm">Student Profile</h1>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More profile options" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-on-pastel-lavender/20 bg-pastel-lavender text-on-pastel-lavender transition-colors duration-state-change ease-state-change hover:bg-light-surface/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_horiz</span>
+      </button>
+    </header>
+
+    <!-- Overlapping White Rounded Sheet -->
+    <main class="-mt-2xl rounded-t-2xl bg-light-surface px-xl pt-2xl flex flex-col gap-2xl">
+
+      <!-- Student Identity Block -->
+      <section class="flex items-center gap-lg">
+        <div class="w-16 h-16 rounded-full bg-pastel-mint p-xs shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5aYb9saGxfkyWi67GhP4Jd9K85rba3QSmrB4zqN3Fu9W-kGug4zGEL2d3paxZTKKs8QC1AqmTXFGwDCvY6Vy6doRjxsod8OTJ0fuBdk983EcOpVLYMGfOPDG2TcnG66ndnxxg64zFWSgfdoUodJOJqOeqTO4L4OTgOZN9vsPDlYU5QaDB626YYq0wWt39ocqD0VYxWOynnBxWnffojAXwm4ULCEyzVY6petRF90EyMKSg8jLc" alt="Sarah Wilson" class="w-full h-full object-cover rounded-full">
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface truncate" data-design-text-token="headline-md">Sarah Wilson</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">sarah.wilson@luminar.edu • CS Year 2</p>
+          <div class="flex items-center gap-sm pt-xs">
+            <span class="inline-flex items-center gap-xs bg-pastel-mint text-on-pastel-mint px-md py-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">7-Day Streak</span>
+            <span class="inline-flex items-center gap-xs bg-light-surface-container-low text-light-on-surface px-md py-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">Basic Member</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Study Strip (Inspired by Middle Reference Screen Calendar Strip) -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">October 2025</h2>
+          <span class="font-label text-label-md text-light-primary tabular-nums" data-design-text-token="label-md">5 Active Days</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-xs text-center" role="group" aria-label="Weekly study activity">
+          <button type="button" class="day-pill flex flex-col items-center gap-xs py-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Su</span>
+            <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">24</span>
+          </button>
+          <button type="button" class="day-pill flex flex-col items-center gap-xs py-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mo</span>
+            <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">25</span>
+          </button>
+          <button type="button" class="day-pill flex flex-col items-center gap-xs py-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tu</span>
+            <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">26</span>
+          </button>
+          <button type="button" class="day-pill flex flex-col items-center gap-xs py-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">We</span>
+            <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">27</span>
+          </button>
+          <button type="button" class="day-pill flex flex-col items-center gap-xs py-sm rounded-full bg-ink text-on-ink">
+            <span class="font-body text-body-sm text-on-ink" data-design-text-token="body-sm">Th</span>
+            <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">28</span>
+          </button>
+          <button type="button" class="day-pill flex flex-col items-center gap-xs py-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fr</span>
+            <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">29</span>
+          </button>
+          <button type="button" class="day-pill flex flex-col items-center gap-xs py-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sa</span>
+            <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">30</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Learning Statistics -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Learning Stats</h2>
+        <div class="grid grid-cols-3 gap-sm items-stretch">
+          <div class="h-full bg-pastel-yellow text-on-pastel-yellow rounded-lg p-md flex flex-col justify-between gap-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">quiz</span>
+            <div>
+              <p class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">28</p>
+              <p class="font-body text-body-sm text-on-pastel-yellow" data-design-text-token="body-sm">Quizzes</p>
+            </div>
+          </div>
+
+          <div class="h-full bg-pastel-lavender text-on-pastel-lavender rounded-lg p-md flex flex-col justify-between gap-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+            <div>
+              <p class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">89%</p>
+              <p class="font-body text-body-sm text-on-pastel-lavender" data-design-text-token="body-sm">Avg. Score</p>
+            </div>
+          </div>
+
+          <div class="h-full bg-pastel-sky text-on-pastel-sky rounded-lg p-md flex flex-col justify-between gap-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+            <div>
+              <p class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">14.5h</p>
+              <p class="font-body text-body-sm text-on-pastel-sky" data-design-text-token="body-sm">Study Time</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Achievements</h2>
+          <span class="font-label text-label-md text-light-primary tabular-nums" data-design-text-token="label-md">3 Unlocked</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <div class="bg-light-surface-container-low rounded-lg p-md flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-pastel-yellow text-on-pastel-yellow shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">emoji_events</span>
+            </span>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-sm" data-design-text-token="title-sm">Top 5% in Analytics</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Scored 90%+ on 5 consecutive quizzes</p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-low rounded-lg p-md flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-pastel-mint text-on-pastel-mint shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+            </span>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-sm" data-design-text-token="title-sm">Fast Finisher</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Completed Daily Sprint under 5 mins</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account Details -->
+      <section class="flex flex-col gap-md pb-2xl">
+        <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Account Details</h2>
+        <div class="bg-light-surface-container-low rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Student ID</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">STU-2025-0842</span>
+          </div>
+          <div class="h-px bg-light-outline-variant/60"></div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Academic Track</span>
+            <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">B.S. Computer Science</span>
+          </div>
+          <div class="h-px bg-light-outline-variant/60"></div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quiz Reminders</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-pastel-mint text-on-pastel-mint font-label text-label-sm" data-design-text-token="label-sm">Enabled</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Dock -->
+    <nav aria-label="Primary navigation" class="fixed bottom-xl left-1/2 -translate-x-1/2 z-30">
+      <div class="flex items-center gap-sm bg-light-surface-container-high/95 shadow-lg rounded-full p-xs border border-light-outline-variant/60">
+        <a href="../student-home/StudentHome.html" aria-label="Home" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change active:scale-95">
+          <span class="material-symbols-outlined text-headline-md">home</span>
+        </a>
+        <a href="../quiz-discovery/QuizDiscovery.html" aria-label="Quizzes" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change active:scale-95">
+          <span class="material-symbols-outlined text-headline-md">quiz</span>
+        </a>
+        <a href="../quiz-qr-scan/QuizQRScan.html" aria-label="Scan Quiz QR" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-pastel-lavender text-on-pastel-lavender hover:opacity-90 transition-transform duration-state-change ease-state-change active:scale-95">
+          <span class="material-symbols-outlined text-headline-md">qr_code_scanner</span>
+        </a>
+        <a href="../student-profile/StudentProfile.html" aria-label="Profile" aria-current="page" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink text-on-ink transition-transform duration-state-change ease-state-change active:scale-95">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const days = document.querySelectorAll('.day-pill');
+      days.forEach((day) => {
+        day.addEventListener('click', () => {
+          days.forEach((d) => {
+            d.classList.remove('bg-ink', 'text-on-ink');
+            d.classList.add('text-light-on-surface', 'hover:bg-light-surface-container-low');
+            const label = d.querySelector('span:first-child');
+            if (label) {
+              label.classList.remove('text-on-ink');
+              label.classList.add('text-light-on-surface-variant');
+            }
+          });
+          day.classList.add('bg-ink', 'text-on-ink');
+          day.classList.remove('text-light-on-surface', 'hover:bg-light-surface-container-low');
+          const activeLabel = day.querySelector('span:first-child');
+          if (activeLabel) {
+            activeLabel.classList.remove('text-light-on-surface-variant');
+            activeLabel.classList.add('text-on-ink');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
