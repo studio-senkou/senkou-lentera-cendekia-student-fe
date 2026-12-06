@@ -28,34 +28,36 @@ export function ActivityCard({
       : resolveQuizThumbnail(thumbnailUrl)
 
   return (
-    <div className="w-full sm:w-[240px] sm:shrink-0 rounded-2xl border border-light-outline-variant bg-light-surface-container-low p-4 text-foreground shadow-xs transition-transform hover:-translate-y-0.5">
+    <div className="w-full sm:w-[240px] sm:shrink-0 rounded-2xl bg-neutral-100 border border-neutral-200 pt-4 p-2 text-foreground shadow-xs transition-transform hover:-translate-y-0.5">
       <div className="flex items-center gap-2 mb-2.5">
-        <span className="rounded-full bg-pastel-mint px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-pastel-mint">
+        <h3 className="text-lg font-medium leading-snug line-clamp-1">{title}</h3>
+        <span className="rounded-full bg-pastel-mint px-2 py-0.5 text-xs font-medium tracking-wider text-on-pastel-mint">
           Completed
         </span>
-        <span className="ml-auto text-[11px] font-bold text-light-on-surface-variant">
+        <span className="ml-auto text-sm font-medium text-light-on-surface-variant">
           {questions} Qs
         </span>
       </div>
-      <div className="h-36 sm:h-32 w-full overflow-hidden rounded-lg bg-white mb-3 border border-light-outline-variant/60">
-        <img
-          src={thumbnail}
-          alt=""
-          loading="lazy"
-          onError={() => setThumbnailFailed(true)}
-          className="h-full w-full object-cover"
-        />
-      </div>
-      <h3 className="font-display font-bold text-base leading-snug line-clamp-1">{title}</h3>
-      <div className="mt-3 h-2 w-full rounded-full bg-light-surface-container overflow-hidden">
-        <div
-          className="h-full bg-ink rounded-full"
-          style={{ width: `${Math.min(accuracy, 100)}%` }}
-        />
-      </div>
-      <div className="mt-1.5 flex items-center justify-between text-[11px] font-semibold text-light-on-surface-variant">
-        <span>Akurasi</span>
-        <span className="font-bold text-foreground">{accuracy}%</span>
+      <div className='bg-white p-2 rounded-sm'>
+        <div className="h-36 sm:h-32 w-full overflow-hidden rounded-sm mb-3">
+          <img
+            src={thumbnail}
+            alt=""
+            loading="lazy"
+            onError={() => setThumbnailFailed(true)}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="mt-3 h-4 w-full rounded-full bg-light-surface-container overflow-hidden">
+          <div
+            className="h-full bg-ink rounded-full"
+            style={{ width: `${Math.min(accuracy, 100)}%` }}
+          />
+        </div>
+        <div className="mt-1.5 flex items-center justify-between text-sm font-medium text-neutral-800">
+          <span>Akurasi</span>
+          <span className="font-medium text-foreground">{accuracy}%</span>
+        </div>
       </div>
     </div>
   )

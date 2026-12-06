@@ -52,7 +52,7 @@ export function HomeJoinQuiz() {
             setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))
           }
           disabled={isLoading}
-          className="w-full h-14 sm:h-16 pl-6 pr-32 sm:pr-36 rounded-full border border-light-outline-variant bg-light-surface-container-low text-foreground placeholder:text-light-on-surface-variant text-base sm:text-lg font-bold outline-none focus:border-ink focus:bg-white transition-all disabled:opacity-70 shadow-xs"
+          className="w-full h-14 sm:h-16 pl-6 pr-32 sm:pr-36 rounded-full border border-light-outline-variant bg-light-surface-container-low text-foreground placeholder:text-light-on-surface-variant text-base sm:text-lg font-medium outline-none focus:border-ink focus:bg-white transition-all disabled:opacity-70 shadow-xs"
         />
         <button
           type="submit"

@@ -52,7 +52,7 @@ function RouteComponent() {
       {/* Top bar fixed top */}
       <header className="sticky top-0 z-30 border-b border-light-outline-variant/80 bg-background/95 backdrop-blur-md px-4 py-3 sm:px-8 sm:py-3.5 transition-all">
         <div className="mx-auto max-w-7xl flex items-center justify-between">
-          <h1 className="font-display text-lg sm:text-xl font-extrabold text-foreground tracking-tight">
+          <h1 className="text-xl font-medium text-foreground tracking-tight">
             Hi, {userDetail?.name?.split(' ')[0] || 'Siswa'}
           </h1>
 
@@ -87,10 +87,10 @@ function RouteComponent() {
               alt="Brand"
             />
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight leading-tight">
+          <h2 className="text-5xl font-semibold tracking-tighter text-foreground leading-tight">
             Let&#39;s Learn Now!
           </h2>
-          <p className="mt-2 text-sm sm:text-base font-medium text-light-on-surface-variant">
+          <p className="mt-2 text-lg font-medium text-light-on-surface-variant">
             Masukkan kode kuis dari gurumu untuk memulai petualangan belajar
           </p>
 
@@ -114,7 +114,7 @@ function RouteComponent() {
         </div>
 
         {/* Daily missions card - full width on mobile/PWA, card size on larger screens */}
-        <section className="mt-10 sm:mt-12">
+        {/*<section className="mt-10 sm:mt-12">
           <div className="w-full rounded-2xl border border-light-outline-variant bg-pastel-lavender/50 p-5 sm:p-6 text-on-pastel-lavender shadow-xs">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-on-pastel-lavender">
@@ -140,17 +140,14 @@ function RouteComponent() {
               </div>
             </div>
           </div>
-        </section>
+        </section>*/}
 
         {/* Assigned activities */}
-        <section className="mt-8 mb-6">
+        <section className="mt-12">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-foreground">
+            <h3 className="text-xl font-medium text-foreground">
               Aktivitas Pembelajaran
             </h3>
-            <span className="text-xs font-semibold text-light-on-surface-variant uppercase tracking-wider">
-              Terbaru
-            </span>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:overflow-x-auto gap-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -51,9 +51,7 @@ function RouteComponent() {
             <ChevronLeft className="size-5" />
           </Link>
 
-          <h1 className="font-display text-lg font-bold sm:text-xl text-on-pastel-lavender">
-            Profil Siswa
-          </h1>
+          <h1 className="text-xl font-medium">Profil Siswa</h1>
 
           <button
             type="button"
@@ -83,16 +81,14 @@ function RouteComponent() {
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
               {/* Avatar with Pencil Edit Trigger */}
               <div className="relative shrink-0">
-                <div className="flex size-24 sm:size-28 items-center justify-center rounded-full bg-pastel-mint p-2 ring-4 ring-pastel-mint/40">
-                  <BlobatarAvatar
-                    profile={blobatarProfile}
-                    seed={seed}
-                    size={96}
-                    className="size-20 sm:size-24"
-                    animate="hover"
-                    alt={userDetail?.name || 'User'}
-                  />
-                </div>
+                <BlobatarAvatar
+                  profile={blobatarProfile}
+                  seed={seed}
+                  size={96}
+                  className="size-20 sm:size-24"
+                  animate="hover"
+                  alt={userDetail?.name || 'User'}
+                />
                 <button
                   type="button"
                   onClick={() => setCustomizerOpen(true)}
@@ -105,20 +101,20 @@ function RouteComponent() {
               </div>
 
               <div className="flex-1 min-w-0 flex flex-col items-center sm:items-start gap-1">
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
+                <h2 className="text-3xl font-medium tracking-tight text-foreground">
                   {userDetail?.name || 'Siswa'}
                 </h2>
                 {userDetail?.email && (
-                  <p className="text-sm font-medium text-light-on-surface-variant">
+                  <p className="text-lg font-medium text-light-on-surface-variant">
                     {userDetail.email}
                   </p>
                 )}
 
                 <div className="mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-pastel-mint px-3 py-1 font-display text-xs font-bold text-on-pastel-mint">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-pastel-mint px-3 py-1 font-display text-sm font-medium text-on-pastel-mint">
                     Siswa Aktif
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low px-3 py-1 font-display text-xs font-bold text-light-on-surface-variant border border-light-outline-variant">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low px-3 py-1 font-display text-sm font-medium text-light-on-surface-variant border border-light-outline-variant">
                     Luminar Student
                   </span>
                 </div>

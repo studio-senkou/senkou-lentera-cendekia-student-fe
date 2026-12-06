@@ -7,11 +7,13 @@ export function ProfileField({
   value: string
 }) {
   return (
-    <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4">
-      <p className="text-[11px] font-bold uppercase tracking-wider text-light-on-surface-variant">
+    <div className="rounded-sm border border-neutral-200 bg-neutral-100 p-2">
+      <p className="text-sm font-medium tracking-wider text-light-on-surface-variant py-2">
         {label}
       </p>
-      <p className="mt-1 truncate text-sm font-semibold text-foreground">{value}</p>
+      <div className="p-2 rounded-xs bg-white">
+        <p className="mt-1 truncate text-sm font-medium text-foreground">{value}</p>
+      </div>
     </div>
   )
 }
