@@ -110,6 +110,9 @@ export function useQuizGame({ quiz, attempt, questions }: UseQuizGameInput) {
       if (!mountedRef.current) return
       setResults(loaded)
       setPhase('results')
+      void new Audio('/sounds/duolingo-completed-lesson.mp3')
+        .play()
+        .catch(() => undefined)
       await queryClient.invalidateQueries({ queryKey: ['quiz', 'histories'] })
     } catch (cause) {
       if (!mountedRef.current) return
