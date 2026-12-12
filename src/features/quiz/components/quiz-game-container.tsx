@@ -64,10 +64,14 @@ export function QuizGameContainer({ data, onExit }: QuizGameContainerProps) {
   }
 
   if (game.phase === 'results' && game.results) {
+    const questionImages = Object.fromEntries(
+      (data.questions ?? []).map((q) => [q.id, q.image_url]),
+    )
     return (
       <QuizResultsScreen
         results={game.results}
         title={data.quiz.title}
+        questionImages={questionImages}
         onBack={onExit}
       />
     )

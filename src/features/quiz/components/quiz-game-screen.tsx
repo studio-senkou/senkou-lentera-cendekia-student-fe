@@ -379,7 +379,7 @@ export function QuizGameScreen({
           : 'Semua terjawab'}
       </button>
 
-      {/* Unanswered Questions Bottom Sheet (Cinema Seat Grid) */}
+      {/* Question Navigation Bottom Sheet (Cinema Seat Grid) */}
       <Sheet open={unansweredSheetOpen} onOpenChange={setUnansweredSheetOpen}>
         <SheetContent
           side="bottom"
@@ -387,44 +387,56 @@ export function QuizGameScreen({
         >
           <SheetHeader className="text-left p-3">
             <SheetTitle className="font-xl font-medium">
-              Soal Belum Dijawab ({unanswered.length})
+              Riwayat Jawaban ({answeredCount}/{totalQuestions})
             </SheetTitle>
             <SheetDescription className="text-sm text-light-on-surface-variant">
               Pilih nomor soal di bawah untuk langsung melompat ke pertanyaan.
             </SheetDescription>
+            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-3 rounded bg-[#58CC02]" />
+                Saat ini
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-3 rounded border border-emerald-400 bg-emerald-50" />
+                Terjawab
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-3 rounded border border-slate-300 bg-white" />
+                Belum dijawab
+              </span>
+            </div>
           </SheetHeader>
 
           <div className="mt-4 flex-1 overflow-y-auto pb-2">
-            {unanswered.length === 0 ? (
-              <div className="rounded-md bg-emerald-50 p-6 text-center text-sm font-medium text-emerald-800">
-                Semua soal sudah terjawab! Kamu bisa langsung mengumpulkan kuis.
-              </div>
-            ) : (
-              <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5">
-                {unanswered.map((item) => {
-                  const isCurrent = item.index === index
-                  return (
-                    <button
-                      key={item.question.id}
-                      type="button"
-                      aria-label={`Lompat ke soal ${item.index + 1}`}
-                      onClick={() => {
-                        onJumpToQuestion(item.index)
-                        setUnansweredSheetOpen(false)
-                      }}
-                      className={cn(
-                        'flex h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-b-4 font-display text-sm font-bold transition-all active:translate-y-0.5 active:border-b-2 select-none',
-                        isCurrent
-                          ? 'border-[#46A302] bg-[#58CC02] text-white'
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5">
+              {questions.map((item, qIndex) => {
+                const isCurrent = qIndex === index
+                const isAnswered = item.id in selectedAnswers
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={isCurrent ? 'step' : undefined}
+                    aria-label={`Lompat ke soal ${qIndex + 1} (${isAnswered ? 'sudah dijawab' : 'belum dijawab'})`}
+                    onClick={() => {
+                      onJumpToQuestion(qIndex)
+                      setUnansweredSheetOpen(false)
+                    }}
+                    className={cn(
+                      'flex h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-b-4 font-display text-sm font-bold transition-all active:translate-y-0.5 active:border-b-2 select-none',
+                      isCurrent
+                        ? 'border-[#46A302] bg-[#58CC02] text-white'
+                        : isAnswered
+                          ? 'border-emerald-300 border-b-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                           : 'border-slate-200 border-b-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-                      )}
-                    >
-                      {item.index + 1}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
+                    )}
+                  >
+                    {qIndex + 1}
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </SheetContent>
       </Sheet>

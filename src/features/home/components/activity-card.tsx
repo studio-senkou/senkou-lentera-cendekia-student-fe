@@ -35,7 +35,7 @@ export function ActivityCard({
           Completed
         </span>
         <span className="ml-auto text-sm font-medium text-light-on-surface-variant">
-          {questions} Qs
+          {questions} Soal
         </span>
       </div>
       <div className='bg-white p-2 rounded-sm'>

@@ -17,6 +17,7 @@ import { formatClock } from '@/features/quiz/lib/game'
 interface QuizResultsScreenProps {
   results: QuizResultsPayload
   title?: string
+  questionImages?: Record<number, string | null | undefined>
   onBack: () => void
 }
 
@@ -31,6 +32,7 @@ function durationBetween(start: string, end: string | null): number | null {
 export function QuizResultsScreen({
   results,
   title,
+  questionImages,
   onBack,
 }: QuizResultsScreenProps) {
   const { data: userDetail } = useQuery({
@@ -180,6 +182,7 @@ export function QuizResultsScreen({
                   key={answer.question_id}
                   answer={answer}
                   number={i + 1}
+                  questionImageUrl={questionImages?.[answer.question_id]}
                 />
               ))}
             </ul>

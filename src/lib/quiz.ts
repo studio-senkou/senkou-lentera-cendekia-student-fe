@@ -84,6 +84,7 @@ export interface QuizFinishPayload {
 export interface QuizResultAnswer {
   question_id: number
   question_text: string
+  question_image_url?: string | null
   option_id: number
   option_text: string
   option_image_url?: string | null

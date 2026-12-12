@@ -8,14 +8,17 @@ import { getFileUrl } from '@/utils/asset'
 interface QuizResultsReviewRowProps {
   answer: QuizResultAnswer
   number: number
+  questionImageUrl?: string | null
 }
 
 export function QuizResultsReviewRow({
   answer,
   number,
+  questionImageUrl,
 }: QuizResultsReviewRowProps) {
   const [open, setOpen] = useState(false)
   const correctText = answer.correct_option_text?.trim()
+  const resolvedQuestionImageUrl = answer.question_image_url ?? questionImageUrl
 
   return (
     <li className="rounded-2xl border-2 border-slate-200 border-b-4 bg-white transition-colors">
@@ -69,6 +72,16 @@ export function QuizResultsReviewRow({
         <div className="overflow-hidden">
           <div className="px-4 pb-3 pl-11">
             <div className="rounded-lg bg-oat-lightest/60 p-3.5 space-y-2.5">
+              {resolvedQuestionImageUrl && (
+                <div className="overflow-hidden rounded-lg border border-border bg-card p-1.5">
+                  <img
+                    src={getFileUrl(resolvedQuestionImageUrl)}
+                    alt={`Gambar soal ${number}`}
+                    className="mx-auto max-h-56 w-auto rounded object-contain"
+                  />
+                </div>
+              )}
+
               <div className="flex items-start gap-2.5">
                 <span
                   className={cn(
